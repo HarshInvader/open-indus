@@ -77,30 +77,6 @@
       "start": ["docs/PREDICTION_REGISTRY.md", "experiments/new_finds/"]
     },
     {
-      "id": "S10",
-      "title": "Can the AI decipherment contest find a language we planted?",
-      "who": ["code", "stats"],
-      "why": "The viral 2026 AI paper picks Old Tamil because its names score best on the seals. But many languages beat chance, and the score moves with the name list. No one has checked whether the contest can pick the right language when the answer is known.",
-      "done_when": "A pre-registered test: write synthetic seal texts from a real language's names, with the Indus corpus's text lengths and sign counts; run the paper's unchanged contest.py with that language among 5 or more decoys; report how often the planted language ranks first over at least 20 plants.",
-      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/work/REP1/code/contest.py"]
-    },
-    {
-      "id": "S11",
-      "title": "Measure how far name-list choice moves the contest score",
-      "who": ["stats"],
-      "why": "Old Tamil lists score from +4 to +223 on the same contest, and Japanese lists from +81 to +235. So the spread within a language is bigger than the gap between languages, but nobody has measured that spread properly.",
-      "done_when": "For the paper's Tamil list and our Japanese lists: scores for at least 50 random sub-lists of each (same size and name-type mix), the spread within each language, and how often a random Japanese sub-list beats a random Tamil one. Pre-registered, with the paper's code unchanged.",
-      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/stage5/"]
-    },
-    {
-      "id": "S12",
-      "title": "Build an independent Old Japanese name list",
-      "who": ["specialist", "code"],
-      "why": "The paper's author replied that Old Japanese, not modern surnames, is the fair comparison, and that their Old Japanese list scores +81. That list is not public yet, so the claim cannot be checked.",
-      "done_when": "A list of about 1,000 names from the Kojiki, Man'yoshu, Nihon shoki and Fudoki, each with its source and a split into meaningful parts, built before any scoring; then the contest run on it with a sealed plan. Report whether it lands near +81.",
-      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/stage5/"]
-    },
-    {
       "id": "S13",
       "title": "Explain the 13 pre-registration seals that no longer match",
       "who": ["code", "anyone"],
@@ -139,6 +115,70 @@
       "why": "Linear B was proven when a tablet dug up after the sign values were fixed read correctly. The 2026 Old Tamil paper has frozen its readings and registered such a test. We should run the same test, fairly, on every frozen key we hold.",
       "done_when": "A list of inscriptions published after each key was frozen (from S9), a sealed scoring rule chosen before reading them, and the score of each frozen key against keys fitted to the old texts.",
       "start": ["docs/PREDICTION_REGISTRY.md", "experiments/new_finds/"]
+    },
+    {
+      "id": "S18",
+      "title": "Check every Indus inscription found abroad, sign by sign",
+      "who": ["specialist"],
+      "why": "Seals and tablets with Indus signs found in the Gulf and Mesopotamia are the one place where an outside anchor, such as a known name, could appear. No object in our list has been checked sign by sign, and only 9 to 11 readings look safe; the name-matching attack needs at least 41.",
+      "done_when": "Two readers, working independently, grade the reading of each of the 54 objects against a published plate or photograph (with citation), and report how many readings are safe.",
+      "start": ["experiments/foreign_corpus/foreign_corpus.csv", "experiments/foreign_readings/readings_check.csv"]
+    },
+    {
+      "id": "S19",
+      "title": "Transcribe the Gulf seals that have drawings but no reading",
+      "who": ["specialist"],
+      "why": "Published drawings exist for Laursen's Gulf seals nos. 6, 17 and 20 and for the Jalalabad seal, but nobody has turned them into sign sequences. Every extra foreign text adds power to the tests that need them.",
+      "done_when": "For each object: the sign sequence, a confidence for each sign, and the source drawing or photograph (book, page, figure).",
+      "start": ["experiments/gulf_seal_hunt2/RESULTS.md", "experiments/foreign_corpus/foreign_corpus.csv"]
+    },
+    {
+      "id": "S20",
+      "title": "Do round seals really end in numbers more often?",
+      "who": ["stats"],
+      "why": "6 of 21 round Gulf-type seals end in a numeral against 4.6% of seals at home. But the effect fails when single seals are left out, and the home seals it is compared with are not matched for shape.",
+      "done_when": "A sealed test on newly checked texts (S18, S19), against home seals matched for shape, that reports a leave-one-out p-value and includes a planted control.",
+      "start": ["experiments/foreign_final_numerals/test.py", "experiments/foreign_final_numerals/RESULTS.md"]
+    },
+    {
+      "id": "S21",
+      "title": "How many foreign texts would a name test need?",
+      "who": ["stats"],
+      "why": "Elamite names repeat a syllable in about 24% of cases, and Mesopotamian names less often than chance. That contrast needs no dictionary, but our round-seal test of it had only 22% power.",
+      "done_when": "A sealed power curve showing how many verified round-seal texts give 80% power, and a rule that the real test runs only once S18 reaches that number.",
+      "start": ["experiments/round_name_shape/RESULTS.md", "experiments/elamite_names/short_Elamite_core.csv"]
+    },
+    {
+      "id": "S22",
+      "title": "Can a reconstructed word list pick out the right language family?",
+      "who": ["code"],
+      "why": "Given one or two anchors (signs with a known meaning), our language test picks the exact planted language 83 to 100% of the time, but a related language only 50 to 67%. For the Indus script, the realistic candidates are reconstructed languages such as Proto-Dravidian, which have never been tested this way.",
+      "done_when": "A planted test: texts written in Old Tamil are matched through a Proto-Dravidian word list, with 3 anchors or fewer. Pass if the family is picked at least 80% of the time and decoy languages at most 5%.",
+      "start": ["experiments/language_id/run.py", "experiments/name_anchors/run.py"]
+    },
+    {
+      "id": "S23",
+      "title": "Freeze each language's prediction for the number-and-fish signs",
+      "who": ["specialist", "stats"],
+      "why": "'Six then fish' is a fixed pair on the seals, while 'seven then fish' almost never occurs (1 of 60). Each candidate language makes its own prediction about which number-plus-fish compounds should exist, for example as star or constellation names.",
+      "done_when": "A table, frozen before scoring, of the compounds each candidate language predicts (with sources), scored against the real counts alongside decoy languages.",
+      "start": ["experiments/language/a2_parpola.py", "experiments/six_fish_rare_null/RESULTS.md"]
+    },
+    {
+      "id": "S24",
+      "title": "Does one sign mark weights? Code finds from new sites",
+      "who": ["anyone", "specialist"],
+      "why": "Sign M197 turns up near weights more than chance (p = 0.0014), but only on data we had already looked at. Only 5 fresh texts exist, too few to confirm it.",
+      "done_when": "Find units with weights at sites we have not used, coded from excavation reports without looking at the signs, up to the number the sealed plan needs for 80% power; then run the frozen test.",
+      "start": ["docs/prereg/weight_sign.md", "experiments/weight_sign/RESULTS.md"]
+    },
+    {
+      "id": "S25",
+      "title": "Code the pictures on inscribed tablets, blind",
+      "who": ["anyone"],
+      "why": "Small tablets often carry both a picture and a text. If the two go together, the picture hints at what the text means. Our raters agreed too little to test it (kappa 0.43 against a bar of 0.6).",
+      "done_when": "Two coders, each working alone with the sealed coding guide, describe the pictures on at least 136 tablets and reach kappa 0.6 or higher.",
+      "start": ["docs/prereg/tablet_pic_text.md", "experiments/scene_text/RESULTS.md"]
     }
   ]
 }

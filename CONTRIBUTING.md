@@ -8,7 +8,7 @@ You do not need to agree with any theory of the script to help. You need to foll
 
 | You are | The most useful thing you can do | Start here |
 |---|---|---|
-| A programmer or statistician | Re-implement a finding from its description without reading our code, or give an old test a fairer null | Starter tasks S10, S11, S13, S14, S16 |
+| A programmer or statistician | Re-implement a finding from its description without reading our code, or give an old test a fairer null | Starter tasks S20, S21, S22, S14, S16 |
 | An epigraphist, archaeologist or Assyriologist | Check readings and object records against published photographs; build short lists of names attested at Gulf sites | Starter tasks S1, S2 |
 | A museum, archive or collection holder | Share photographs, shapes or findspots of seals, especially round seals and seals found outside the Indus region | [Offer data](https://github.com/HarshInvader/open-indus/issues/new?template=offer-data.yml) |
 | Someone with a proposed reading | Submit your sound key to the bench; it is scored the same way as every other key | [Submit a reading](https://github.com/HarshInvader/open-indus/issues/new?template=submit-reading.yml) |
