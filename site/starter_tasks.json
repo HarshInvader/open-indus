@@ -23,7 +23,8 @@
       "who": ["code", "stats"],
       "why": "A result that a second person can reproduce without our code is much stronger than one we checked ourselves.",
       "done_when": "Your own script, written from the finding's description and the rules of evidence, that tests whether the ticked fish signs (M60, M66, M68, M71, M73) end texts more often than plain fish on held-out texts. Your numbers next to ours, and any difference explained.",
-      "start": ["README.md", "docs/AGENT_BRIEF.md", "corpus/build.py"]
+      "start": ["README.md", "docs/AGENT_BRIEF.md", "corpus/build.py"],
+      "done": 6
     },
     {
       "id": "S4",
@@ -31,7 +32,8 @@
       "who": ["stats"],
       "why": "The round-seal result survived a null matched on how many rare signs each text carries. The six-then-fish finding has not had that check.",
       "done_when": "A hashed pre-registration, a null matched on rare-sign load and text length, a planted control showing the test catches a real fixed pair at our sample size, and the result, whichever way it goes.",
-      "start": ["experiments/redteam_round_order/RESULTS.md", "experiments/language/"]
+      "start": ["experiments/redteam_round_order/RESULTS.md", "experiments/language/"],
+      "done": 2
     },
     {
       "id": "S5",
@@ -63,7 +65,8 @@
       "who": ["stats"],
       "why": "The headline findings were checked under 12 alternative sign lists, but the corrected round-seal result came later and has not been.",
       "done_when": "The order excess of the 8 home round seals under each list, with the same null, and a note on any list where it disappears.",
-      "start": ["experiments/signlist_robustness/", "experiments/redteam_round_order/"]
+      "start": ["experiments/signlist_robustness/", "experiments/redteam_round_order/"],
+      "done": 7
     },
     {
       "id": "S9",
@@ -71,6 +74,70 @@
       "who": ["specialist", "anyone"],
       "why": "38 predictions were frozen before any new find was scored. Only 2 new objects are scorable so far, and each prediction needs between 2 and 30.",
       "done_when": "New rows in experiments/new_finds/new_texts.csv, each with its citation and a confidence for every sign. Leave the scoring to the frozen scripts.",
+      "start": ["docs/PREDICTION_REGISTRY.md", "experiments/new_finds/"]
+    },
+    {
+      "id": "S10",
+      "title": "Can the AI decipherment contest find a language we planted?",
+      "who": ["code", "stats"],
+      "why": "The viral 2026 AI paper picks Old Tamil because its names score best on the seals. But many languages beat chance, and the score moves with the name list. No one has checked whether the contest can pick the right language when the answer is known.",
+      "done_when": "A pre-registered test: write synthetic seal texts from a real language's names, with the Indus corpus's text lengths and sign counts; run the paper's unchanged contest.py with that language among 5 or more decoys; report how often the planted language ranks first over at least 20 plants.",
+      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/work/REP1/code/contest.py"]
+    },
+    {
+      "id": "S11",
+      "title": "Measure how far name-list choice moves the contest score",
+      "who": ["stats"],
+      "why": "Old Tamil lists score from +4 to +223 on the same contest, and Japanese lists from +81 to +235. So the spread within a language is bigger than the gap between languages, but nobody has measured that spread properly.",
+      "done_when": "For the paper's Tamil list and our Japanese lists: scores for at least 50 random sub-lists of each (same size and name-type mix), the spread within each language, and how often a random Japanese sub-list beats a random Tamil one. Pre-registered, with the paper's code unchanged.",
+      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/stage5/"]
+    },
+    {
+      "id": "S12",
+      "title": "Build an independent Old Japanese name list",
+      "who": ["specialist", "code"],
+      "why": "The paper's author replied that Old Japanese, not modern surnames, is the fair comparison, and that their Old Japanese list scores +81. That list is not public yet, so the claim cannot be checked.",
+      "done_when": "A list of about 1,000 names from the Kojiki, Man'yoshu, Nihon shoki and Fudoki, each with its source and a split into meaningful parts, built before any scoring; then the contest run on it with a sealed plan. Report whether it lands near +81.",
+      "start": ["experiments/raj_check/RESULTS.md", "experiments/raj_check/stage5/"]
+    },
+    {
+      "id": "S13",
+      "title": "Explain the 13 pre-registration seals that no longer match",
+      "who": ["code", "anyone"],
+      "why": "A contributor's hash checker found 13 files listed in docs/prereg/HASHES.txt whose contents no longer match their seal. Each one is either a harmless later edit or a plan changed after sealing, and the record should say which.",
+      "done_when": "For each file: the commit that changed it after sealing (git log), what changed, and a verdict (harmless, such as formatting; or substantive, with which result it touches). A short report and, for harmless cases, a new sealed line that says why.",
+      "start": ["docs/prereg/HASHES.txt", "CONTRIBUTING.md"]
+    },
+    {
+      "id": "S14",
+      "title": "Make the sound-key bench reject keys fitted to the seals",
+      "who": ["code", "stats"],
+      "why": "Review of the one-command bench (S5) showed that wrong keys hill-climbed on the working texts still pass it. The held-out texts are public, so a pass can come from fitting the corpus rather than from a right key.",
+      "done_when": "A pre-registered stricter pass rule, for example that a key must beat keys fitted to the same texts by the same search, and a test showing that fitted wrong keys now fail while a planted true key still passes.",
+      "start": ["experiments/bench_pierson/", "experiments/language/a1_key_null.py"]
+    },
+    {
+      "id": "S15",
+      "title": "Test the ticked fish on seals from new sites",
+      "who": ["specialist", "stats"],
+      "why": "The ticked-fish finding has now been rebuilt independently, but its larger check reuses the same Mohenjo-daro and Harappa objects. Only 7 texts come from other sites, too few for a separate test.",
+      "done_when": "At least 30 inscriptions with the fish sign from sites outside Mohenjo-daro and Harappa, each with its source, and the S3 test rerun on them with a sealed plan.",
+      "start": ["experiments/s3_ticked_fish_reimpl/RESULTS.md", "experiments/new_finds/"]
+    },
+    {
+      "id": "S16",
+      "title": "How small a loss of order can the round-seal test detect?",
+      "who": ["stats"],
+      "why": "The round-seal result holds under 12 sign lists, but its planted control removes all sign order. We do not know if the test would notice a partial loss, which is what a real difference would look like.",
+      "done_when": "Planted controls that shuffle 10%, 25% and 50% of sign order in square-seal texts, with the power of the test at each level, under at least the Wells list and two others.",
+      "start": ["experiments/s8_round_signlists/RESULTS.md", "experiments/redteam_round_order/"]
+    },
+    {
+      "id": "S17",
+      "title": "Score frozen readings on inscriptions found after they were fixed",
+      "who": ["code", "specialist"],
+      "why": "Linear B was proven when a tablet dug up after the sign values were fixed read correctly. The 2026 Old Tamil paper has frozen its readings and registered such a test. We should run the same test, fairly, on every frozen key we hold.",
+      "done_when": "A list of inscriptions published after each key was frozen (from S9), a sealed scoring rule chosen before reading them, and the score of each frozen key against keys fitted to the old texts.",
       "start": ["docs/PREDICTION_REGISTRY.md", "experiments/new_finds/"]
     }
   ]

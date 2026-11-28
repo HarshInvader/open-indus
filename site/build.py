@@ -1329,8 +1329,16 @@ def groups_short():
         f'<div><dt><a href="contribute.html#{k}">{E(t)}</a></dt><dd>{E(d)}</dd></div>' for k, t, d in GROUPS) + "</dl>"
 
 
+def done_note(t):
+    if not t.get("done"):
+        return ""
+    url = f"https://github.com/HarshInvader/open-indus/pull/{t['done']}"
+    return f'<p><b>Done:</b> merged in <a href="{url}">pull request #{t["done"]}</a>. Follow-ups are welcome as new tasks.</p>'
+
+
 def starter_list(tasks, group=None, limit=None):
     ts = [t for t in tasks if group is None or group in t["who"]]
+    ts = [t for t in ts if not t.get("done")] + [t for t in ts if t.get("done")]   # open tasks first
     if limit:
         ts = ts[:limit]
     who = {"code": "Programmers", "stats": "Statisticians", "specialist": "Specialists", "anyone": "Anyone careful", "collections": "Collections"}
@@ -1338,8 +1346,9 @@ def starter_list(tasks, group=None, limit=None):
     for t in ts:
         start = " ".join(repo_link(p) for p in t["start"])
         out.append(f'<li class="starter" id="{t["id"]}"><details><summary><span class="sid">{t["id"]}</span><span class="st">{E(t["title"])}</span>'
-                   f'<span class="sw">{" · ".join(who[w] for w in t["who"])}</span></summary>'
-                   f'<div class="sb"><p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
+                   f'<span class="sw">{" · ".join(who[w] for w in t["who"])}</span>'
+                   + (f'<span class="tag good">Done in #{t["done"]}</span>' if t.get("done") else "") + '</summary>'
+                   f'<div class="sb">{done_note(t)}<p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
                    f'<p class="where"><b>Start from:</b> {start}</p></div></details></li>')
     out.append("</ul>")
     return "".join(out)
