@@ -20,10 +20,10 @@
 #     its sha256 is checked instead.
 #   * Many scripts iterate over sets, so their permutation p-values move slightly with the hash seed.
 #     The original runs did not fix it. This script fixes PYTHONHASHSEED=0 so that re-runs agree
-#     (S6, 2026-11-28: scripts now run with `-s -P` rather than `-I`. `-I` implies `-E`, and under `-E`
-#     Python ignores PYTHONHASHSEED, so the export below had no effect and every run got a random seed.
-#     `-s -P` keeps the rest of isolated mode: no user site-packages, script directory not put first.)
 #     with each other; values can differ from RESULTS.md within that noise (docs/REPRO_REPORT.md).
+#     The headline scripts and the corpus rebuild are started with -P -s, not -I, because -I implies -E,
+#     under which Python ignores PYTHONHASHSEED. -P -s keep the rest of isolated mode (no user
+#     site-packages, script directory not put first on sys.path); run() also clears PYTHON* variables.
 #   * Skipped here (heavy, network or human raters): decipherability/run_grid.py, cognate_decipher
 #     c1-c4, language/b3_sim.py, phonetic_grid sweeps, substitution/run_power.py, iconography i1-i5,
 #     language/fetch_vocab.py, decipherability/fetch_wiki.py, and every cycle-4+ experiment not cited
@@ -85,7 +85,9 @@ run() {  # run DIR area/script.py [args]
   local dir=$1; shift; local s=$1; shift
   local tag; tag=$(basename "$dir")__$(echo "$s $*" | tr '/ ' '__')
   local t0; t0=$(date +%s)
-  (cd "$dir" && timeout $CAP "$PY" -s -P "experiments/$s" "$@" > "$LOG/$tag.log" 2>&1)
+  # not -I: isolated mode ignores PYTHONHASHSEED, so the seed set above would have no effect.
+  # -P -s and the cleared variables keep the rest of what -I gives.
+  (cd "$dir" && timeout $CAP env -u PYTHONPATH -u PYTHONHOME -u PYTHONSTARTUP "$PY" -P -s "experiments/$s" "$@" > "$LOG/$tag.log" 2>&1)
   local rc=$?
   # scripts that import a sibling common.py need the script dir on sys.path (none of these read raw/)
   if [ $rc -ne 0 ] && grep -q "ModuleNotFoundError\|ImportError" "$LOG/$tag.log"; then

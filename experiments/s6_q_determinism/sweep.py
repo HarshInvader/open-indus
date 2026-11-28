@@ -18,7 +18,8 @@ RUN is one of
 Each run gets its own scratch directory: experiments/ledger and docs/ are copied (they are written),
 everything else is symlinked, so nothing in the repository is overwritten. Scripts run with `-s -P`, not
 `-I`: `-I` implies `-E`, under which Python ignores PYTHONHASHSEED. Results go to
-experiments/s6_q_determinism/runs/<RUN>/<tag>/ (v2_reruns.json, the ledger rows we need, a log).
+experiments/s6_q_determinism/runs/<RUN>/<tag>/ (v2_reruns.json, the ledger rows we need, a log;
+not committed, git-ignored) and the aggregate for each run to runs/<RUN>.json (committed).
 """
 import argparse, csv, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
