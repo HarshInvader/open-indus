@@ -69,6 +69,10 @@ Put your work in a new folder, `experiments/<your_area>/`. Do not edit `corpus/`
 
 Add one row per test to `docs/test_ledger.csv`.
 
+## How we review
+
+Every pull request gets a reply. We rerun your code, check your seal and method, and then merge, ask for numbered changes, or explain why not. The full process is in [docs/REVIEWING.md](docs/REVIEWING.md).
+
 ## Attack a result
 
 A broken result is a contribution, and it is credited like any other. To red-team a finding:
