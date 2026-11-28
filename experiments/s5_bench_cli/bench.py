@@ -18,8 +18,16 @@ What it does (pre-registration: docs/prereg/s5_bench_cli.md):
 
 The bench can refute a key. It cannot confirm one: in this project's simulations a wrong key often beats the true
 key, so a pass only means "worth a red team", never "deciphered".
+
+Known limit (found in review): a wrong key FITTED to the corpus can pass. On the planted language in test_bench.py,
+keys hill-climbed on the working texts got 0 to 3 of 33 signs right and still passed on W. The held-out texts are
+public, so a pass can come from fitting the corpus rather than from a right key. A stricter pass rule (for example,
+"must beat keys fitted to the same texts by the same search") needs its own pre-registration.
+
+A value must be ONE reading. Values with alternatives (pa/ka, pa|ka, "pa, ka", "pa ka") are rejected with a warning,
+because joining them would score a reading nobody proposed.
 """
-import argparse, csv, hashlib, json, random, sys, unicodedata
+import argparse, csv, hashlib, json, random, re, sys, unicodedata
 from collections import Counter, defaultdict
 from math import log
 from pathlib import Path
@@ -28,6 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SCORES = ("W", "J")
 ALPHA = 0.025  # Bonferroni over the two scores
 MAXSPAN = 4
+ALTERNATIVES = re.compile(r"[/|,;]|\S\s+\S")
+FITTED_KEY_CAVEAT = ("a wrong key fitted to the corpus can also pass: the held-out texts are public, so a pass "
+                     "can come from fitting rather than from a right key")
 
 
 # ===================================================================== inputs
@@ -49,6 +60,9 @@ def load_key(path, signlist="M77"):
         if not s.startswith(pre): problems.append(f"line {n}: sign {r['sign']!r} is not a {signlist} number"); continue
         if pre == "W" and s[1:].isdigit(): s = f"W{int(s[1:]):03d}"
         if pre == "M" and s[1:].isdigit(): s = f"M{int(s[1:])}"
+        if ALTERNATIVES.search((r["value"] or "").strip()):
+            problems.append(f"line {n}: value {r['value']!r} looks like several alternatives; give one value per sign "
+                            f"(row skipped, not joined into one)"); continue
         v = strip(r["value"])
         if not v: problems.append(f"line {n}: value {r['value']!r} has no letters"); continue
         if s in key: problems.append(f"line {n}: {s} appears twice (one value per sign)"); continue
@@ -243,8 +257,10 @@ def bench(key, lex, dev, ho, nperm=1000, iters=3000, restarts=3, seed=1977, log=
         out["warnings"].append("the key covers under 5% of held-out tokens; the scores rest on very few junctions")
     for x in out["warnings"]: log("  warning:", x)
     out["passes"] = any(v["passes"] for v in out["scores"].values())
-    out["verdict"] = ("passes the bench: send it to the red team (a pass is not a decipherment)" if out["passes"]
+    out["verdict"] = ("passes the bench: send it to the red team. A pass is not a decipherment, and " + FITTED_KEY_CAVEAT
+                      if out["passes"]
                       else "does not pass the bench: no score beats both its own shuffled values and noise-fitted keys")
+    out["caveat"] = FITTED_KEY_CAVEAT
     return out
 
 
@@ -263,7 +279,7 @@ def main(argv=None):
     print(f"lexicon {a.lexicon}: {len(lex)} words of 3+ letters, sha256 {hashlib.sha256(Path(a.lexicon).read_bytes()).hexdigest()}")
     dev, ho = m77_split() if a.signlist == "M77" else icit_split()
     res = bench(key, lex, dev, ho, nperm=200 if a.quick else 1000, iters=800 if a.quick else 3000, seed=a.seed)
-    res.update(key_file=str(a.key), key_sha256=sha, key_warnings=problems, lexicon_file=str(a.lexicon), signlist=a.signlist,
+    res.update(key_file=Path(a.key).name, key_sha256=sha, key_warnings=problems, lexicon_file=Path(a.lexicon).name, signlist=a.signlist,
                quick=a.quick, note="The bench can refute a key, not confirm one.")
     print("verdict:", res["verdict"])
     if a.out:

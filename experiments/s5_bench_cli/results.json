@@ -32,7 +32,18 @@
     "passes": false
    }
   },
-  "passed": true
+  "passed": true,
+  "fitted_wrong_key_known_limit": {
+   "signs_right": 1,
+   "n_signs": 33,
+   "W": {
+    "heldout": 1.4781966001478197,
+    "N1_p": 0.0033222591362126247,
+    "N2_max": 1.4357501794687724,
+    "passes": true
+   },
+   "note": "added after review; known limit, not a pass mark"
+  }
  },
  "check2_k185": {
   "scores": {

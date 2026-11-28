@@ -15,6 +15,8 @@ The tool prints the key's SHA-256 first, then scores the key on held-out texts. 
 1. **Planted key.** In a synthetic language of the corpus's size, the true key passes and a deranged key does not. The output is identical across runs.
 2. **Real-key regression.** Pierson's K185 does not pass, which matches the verdict reached by hand in `experiments/bench_pierson/`.
 
+**Known limit: a wrong key fitted to the corpus can pass.** Found in review and reproduced here (`test_d` in `test_bench.py`). On the planted language, a wrong key hill-climbed on the working texts gets 1 of 33 signs right and still passes on W (held-out 1.48, N1 p = 0.003, best noise-fitted key 1.44). The sealed pass rule allows this, so it is not a rule breach. But the held-out texts are public, so a pass can come from fitting the corpus rather than from a right key. The tool's verdict text says so on every pass. A stricter rule, such as "must beat keys fitted to the same texts by the same search", belongs in a new pre-registration (starter task S14).
+
 ## How it scores (fixed in the prereg)
 
 | Step | What |
@@ -36,8 +38,11 @@ The synthetic language has 40 CV syllables and 300 words of 2 to 3 syllables wit
 |---|---|---|---|---|---|---|
 | True key | **2.34** | 1.17 | 0.003 (floor) | 1.40 | **yes** | no |
 | Deranged key | 1.14 | 1.11 | 0.11 | 1.40 | no | no |
+| Wrong key fitted on working texts (1 of 33 signs right; added after review) | 1.48 | n/a | 0.003 (floor) | 1.44 | **yes** | no |
 
-The test also checks that two runs with the same seed give identical JSON, and that the CSV reader rejects bad rows: a repeated sign, an empty value. All 4 tests pass in about 26 seconds.
+The fitted key was hill-climbed from a deranged start with the bench's own swap search (20,000 swaps on W, working texts only). This row is a known limit, not a pass mark: if a stricter rule is adopted, it is the test that should flip.
+
+The test also checks that two runs with the same seed give identical JSON, and that the CSV reader rejects bad rows: a repeated sign, an empty value, or several alternatives in one cell. All 6 tests pass in about 56 seconds.
 
 J has no power in this planted language, by construction. Every syllable is CV, so every junction is vowel-to-consonant whatever the key. That is a limit of the toy language, not of the score. It is also a reminder that J measures only phonotactics at sign boundaries.
 
@@ -54,8 +59,9 @@ The key is K185 (200 signs, HIGH confidence, first reading per sign); 187 of the
 
 ## Caveats
 
+- **A fitted wrong key can pass** (see the conclusion). Treat a pass as "worth a red team" only if the key was fixed without looking at these texts.
 - **The bench can refute a key, not confirm one.** `bench_pierson`'s planted Tamil corpus showed that single-junction scores have little power on real-language data at this size. The planted check here uses a cleaner toy language, so passing it shows the machinery works. It does not show the bench can find a true historical key.
-- **Values are compared as plain letters.** Diacritics are stripped and case is ignored. Alternatives in one cell (`a/b`) are not supported, which follows the form's "one value per sign" rule.
+- **Values are compared as plain letters.** Diacritics are stripped and case is ignored. A cell with alternatives (`pa/ka`, `pa|ka`, `pa, ka`, `pa ka`) is rejected with a warning and the row is skipped. Before review it was silently joined into `paka`.
 - **The dictionary is the submitter's choice.** A huge or permissive word list inflates W for every key, real and null alike. N1 and N2 use the same list, so the comparison stays fair, but scores from different lexicons should not be compared with each other.
 - Python 3.13.18, pinned packages. Deterministic for a given `--seed`.
 
@@ -63,7 +69,7 @@ The key is K185 (200 signs, HIGH confidence, first reading per sign); 187 of the
 
 - `bench.py`: the tool, usable as a library (`bench()`) or from the command line.
 - `test_bench.py`: planted-key and input tests, run with `python -m unittest`. Writes `planted_check.json`.
-- `validate_k185.py`: real-key regression. Writes `k185_key.csv`, `k185_lexicon.txt` and `k185_result.json`.
+- `validate_k185.py`: real-key regression. Writes `k185_key.csv`, `k185_lexicon.txt` and `k185_result.json`. File names in the JSON are bare names, without machine paths.
 - `results.json`: both acceptance checks in one machine-readable file.
 
 ```bash

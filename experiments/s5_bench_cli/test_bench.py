@@ -4,6 +4,9 @@
 
 A synthetic language with a known key is written in signs at the size of the real corpus (2,300 texts). The bench
 must pass the true key on W, must not pass a deranged key, and must give the same numbers twice.
+
+It also records a known limit found in review: a wrong key hill-climbed on the working texts passes too
+(test_d). If a stricter, pre-registered pass rule is added later, test_d is the test that should flip.
 """
 import json, random, sys, unittest
 from pathlib import Path
@@ -50,8 +53,12 @@ class PlantedKey(unittest.TestCase):
         cls.true = B.bench(cls.key, cls.lex, cls.dev, cls.ho, **kw)
         cls.wrong = B.bench(derange(cls.key), cls.lex, cls.dev, cls.ho, **kw)
         cls.again = B.bench(cls.key, cls.lex, cls.dev, cls.ho, **kw)
+        lp, floor = B.letter_model(cls.lex)
+        cls.fitted, _ = B.fit_key(B.Scorer(cls.dev, cls.lex, lp, floor), derange(cls.key, seed=1), "W", random.Random(1), 20000)
+        cls.fitted_res = B.bench(cls.fitted, cls.lex, cls.dev, cls.ho, **kw)
         with open(HERE / "planted_check.json", "w") as fh:
-            json.dump(dict(true_key=cls.true, deranged_key=cls.wrong), fh, indent=1)
+            json.dump(dict(true_key=cls.true, deranged_key=cls.wrong, fitted_wrong_key=dict(
+                signs_right=sum(cls.fitted[s] == cls.key[s] for s in cls.key), n_signs=len(cls.key), result=cls.fitted_res)), fh, indent=1)
 
     def test_a_true_key_passes_on_W(self):
         self.assertTrue(self.true["scores"]["W"]["passes"], self.true["scores"]["W"])
@@ -62,6 +69,24 @@ class PlantedKey(unittest.TestCase):
 
     def test_c_deterministic(self):
         self.assertEqual(json.dumps(self.true, sort_keys=True), json.dumps(self.again, sort_keys=True))
+
+    def test_d_fitted_wrong_key_also_passes(self):
+        """Known limit, not a goal: a key fitted to the working texts gets almost no sign right and still passes."""
+        right = sum(self.fitted[s] == self.key[s] for s in self.key)
+        self.assertLessEqual(right, 3)
+        self.assertTrue(self.fitted_res["scores"]["W"]["passes"], self.fitted_res["scores"]["W"])
+        self.assertIn("fitted", self.fitted_res["verdict"])
+
+    def test_alternatives_rejected_not_joined(self):
+        p = HERE / "_tmp_alt.csv"
+        p.write_text('sign,value\nM1,pa/ka\nM2,"ki, ku"\nM3,su|si\nM4,ma na\nM5, ta \n', encoding="utf-8")
+        try:
+            key, _, problems = B.load_key(p)
+        finally:
+            p.unlink()
+        self.assertEqual(key, {"M5": "ta"})
+        self.assertEqual(len(problems), 4)
+        self.assertTrue(all("alternatives" in x for x in problems))
 
     def test_key_csv_round_trip(self):
         p = HERE / "_tmp_key.csv"

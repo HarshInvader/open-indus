@@ -64,10 +64,11 @@
  "warnings": [],
  "passes": false,
  "verdict": "does not pass the bench: no score beats both its own shuffled values and noise-fitted keys",
- "key_file": "/home/claude/harshinvader/open-indus/experiments/s5_bench_cli/k185_key.csv",
+ "caveat": "a wrong key fitted to the corpus can also pass: the held-out texts are public, so a pass can come from fitting rather than from a right key",
+ "key_file": "k185_key.csv",
  "key_sha256": "945e5ea46b5cf700d4083c4733cbd42bb9034fa747f5202b446ad966e2551341",
  "key_warnings": [],
- "lexicon_file": "/home/claude/harshinvader/open-indus/experiments/s5_bench_cli/k185_lexicon.txt",
+ "lexicon_file": "k185_lexicon.txt",
  "signlist": "M77",
  "quick": false,
  "note": "The bench can refute a key, not confirm one."
