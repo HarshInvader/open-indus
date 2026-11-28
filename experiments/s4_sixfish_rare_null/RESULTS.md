@@ -1,6 +1,8 @@
-# S4: "six then fish" against a rare-sign-matched null
+# S4 replication: "six then fish" against a rare-sign-matched null
 
-Contributor: m0x1n (starter task S4). Pre-registration: `docs/prereg/s4_sixfish_rare_null.md`, sha256 `f1880341…`, committed before any null was computed.
+**This is an independent replication of S4.** S4 was claimed first (#1) and its result is merged from #2. This build was done separately, by a different route, and reaches the same verdict.
+
+Contributor: m0x1n (independent replication of starter task S4). Pre-registration: `docs/prereg/s4_sixfish_rare_null.md`, sha256 `f1880341…`, committed before any null was computed.
 
 ## Conclusion
 
@@ -60,7 +62,7 @@ At n = 10, the test reliably sees a pair once it occurs about 30% of the time or
 
 - `run.py`: pre-registered tests and planted control, giving `results.json`.
 - `posthoc.py`: power at n = 10, giving `posthoc.json` (not pre-registered).
-- `ledger_rows.csv`: T1 and T2.
+- Ledger rows `s4rep_t1` and `s4rep_t2` in `docs/test_ledger.csv` (T1 and T2), marked as a replication of S4.
 
 ```bash
 .venv/bin/python -I experiments/s4_sixfish_rare_null/run.py
