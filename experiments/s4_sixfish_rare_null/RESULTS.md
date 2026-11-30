@@ -6,7 +6,7 @@ Contributor: m0x1n (independent replication of starter task S4). Pre-registratio
 
 ## Conclusion
 
-**Survives.** Two-tier six (M109) is followed by plain fish (M59) in 7 of 10 held-out cases. In comparable runs without M109 (same run length, same rare-sign load, same slot position), M59 sits in that slot only 2.8% of the time. The matched null expects 0.28 of 10; p < 1e-5. The new null barely moves the base rate: 2.8%, against the 3.0% global rate used before. Neither the slot's position nor the rare-sign load of the texts explains the pair.
+**Survives.** Two-tier six (M109) is followed by plain fish (M59) in 7 of 10 held-out cases. In comparison runs without M109, matched on run length and slot position, M59 sits in that slot only 2.8% of the time. The rare-sign load matched exactly for eight slots and was relaxed for two under the pre-registered fallback. The matched null expects 0.28 of 10; p < 1e-5. The new null barely moves the base rate: 2.8%, against the 3.0% global rate used before. Neither the slot's position nor the rare-sign load of the texts explains the pair.
 
 The pair also beats a within-run shuffle of the same signs (7 vs 1.6 expected, p = 2e-5). It holds on dev texts (5 of 15 vs 2.1%) and in ICIT (W016 → W220, 13 of 33 vs 2.8%).
 
@@ -21,7 +21,7 @@ Units: break-free runs of distinct M77 texts, split v2. Rare load: tokens of sig
 | T3 matched slot null | dev | 5 of 15 | 0.32 | 2.1% | < 1e-5 | | consistent |
 | T4 matched slot null | ICIT native (W016 → W220) | 13 of 33 | 0.91 | 2.8% | < 1e-5 | | consistent |
 
-p < 1e-5 is the floor at 100,000 replicates. No slot needed the "any long-enough run" fallback; every one was matched within a (length, rare-load) stratum.
+The raw p-values shown as < 1e-5 are at the simulation floor of 1/100,001. All ten T1 slots matched on run length. The two length-eight slots with fewer than five runs at the original rare-sign load used the length-eight comparison pool with zero rare signs.
 
 **Planted control (pre-registered).** 20 carrier signs with 12 to 20 held-out slots. In each, the next sign was replaced by M59 at a random 60% of slots:
 - Power 1.00: all 20 carriers were flagged at p < 0.05.
@@ -31,7 +31,7 @@ The test catches a fixed pair of the claimed size at this sample size, and it do
 
 ## Post hoc (not pre-registered): how strong must a pair be?
 
-The pre-registered plant (60%, 12 to 20 slots) is easy to detect. `posthoc.py` cuts each carrier to exactly 10 slots, the same as M109, and plants weaker pairs:
+The pre-registered plant (60%, 12 to 20 slots) is easy to detect. `posthoc.py` starts each carrier at 10 slots and plants weaker pairs. At the 30% rate, planting overwrote a neighboring carrier sign in one trial, leaving nine eligible slots in that trial.
 
 | Planted rate | Power of T1 | Median p |
 |---|---|---|
@@ -40,7 +40,7 @@ The pre-registered plant (60%, 12 to 20 slots) is easy to detect. `posthoc.py` c
 | 30% | 0.80 | 0.001 |
 | 60% | 1.00 | 5e-5 |
 
-At n = 10, the test reliably sees a pair once it occurs about 30% of the time or more. M109 → M59 runs at 70%.
+At the 30% planted rate, 16 of 20 exploratory carrier trials passed. M109 → M59 occurs in 70% of the observed held-out slots.
 
 ## Hypotheses
 

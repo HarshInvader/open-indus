@@ -51,7 +51,7 @@ Each confirmatory test was written up before it was run. The write-up names the 
 
 ### 3.4 A ledger of every test, with false discovery rate control
 
-Every test reported in any results file gets one row in `docs/test_ledger.csv`, with its p-value, unit, split, mode and family. The ledger now has 1,299 rows. <!-- src: rows:docs/test_ledger.csv --> Families that reported "ran N tests" without listing them are padded with unlisted members at p = 1. We apply Benjamini-Hochberg correction four ways: across all listed tests, within each area, hierarchically, and across all tests the project ran, about 14,108 after padding. <!-- src: experiments/ledger/RESULTS.md --> A finding is ranked as defensible only if it also replicated on clean held-out data or on the other edition.
+Every test reported in any results file gets one row in `docs/test_ledger.csv`, with its p-value, unit, split, mode and family. The ledger now has 1,305 rows. <!-- src: rows:docs/test_ledger.csv --> Families that reported "ran N tests" without listing them are padded with unlisted members at p = 1. We apply Benjamini-Hochberg correction four ways: across all listed tests, within each area, hierarchically, and across all tests the project ran, about 14,108 after padding. <!-- src: experiments/ledger/RESULTS.md --> A finding is ranked as defensible only if it also replicated on clean held-out data or on the other edition.
 
 ### 3.5 Red teams
 
