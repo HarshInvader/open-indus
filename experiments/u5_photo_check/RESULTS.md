@@ -32,3 +32,16 @@ Five exact-object links can be checked through excavation identifiers without re
 **Photo located after the blind check.** The same register links M-1822 to impression 620 on plate XCVIII of Mackay's excavation report. Archive leaf 209 shows the numbered impression. The native archive JP2 is 4,766 × 6,827 pixels (SHA-256 `473cf2528389a51ee4773e43323911ada7812caadc2bb3a9d945f14d992ca705`). This is an exact-source lead for a future blind packet. It was outside the original packet. The two available CISI volume 1 downloads are byte-identical. Their target pages are about 811 × 1,150 pixels, giving roughly eight image pixels per millimetre across the relevant 26.7 mm seals. This clears neither the follow-up's 10 px/mm recovery gate nor the original coverage requirement with two confidently legible targets. [Mackay plate XCVIII](https://archive.org/details/in.gov.ignca.9954/page/n209)
 
 A title search of Internet Archive found the two relevant CISI uploads. Their original PDF SHA-1 values match the local files for both volumes. Their JP2 archives are derivatives from those PDFs. This search yielded no new scan. [Archive volume 1](https://archive.org/details/corpus-vol-2) · [Archive volume 2](https://archive.org/details/corpus-vol-2_202409)
+
+### Mackay plate resolution
+
+**M-326 also has a published impression. Both Mackay targets fall below the recovery gate.** The CISI register gives DK 4161 for M-326. Mackay's register gives that field number for no. 405, and plate XCIV prints the numbered group. No. 407 on the same plate matches the locator in the independent plate audit. [CISI register](../old_registers/cisi_basic.csv) · [Mackay register](../old_registers/fem_seals.csv) · [Plate XCIV](https://archive.org/details/in.gov.ignca.9954/page/n201)
+
+The graded source check used the original JP2s and the [existing enlargement detector](../plate_corpus/v2_effres.py). Crop boxes are native pixel coordinates, left, top, right, bottom. The detector finds sixfold pixel replication on both exact crops, in line with the earlier plate audit. The approximate crop sizes and published object dimensions yield the following estimates.
+
+| Object | Mackay no. | Archive leaf | Crop | Size in mm | Nominal px/mm | Effective px/mm |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| M-326 | 405 | 201 | 1246, 3970, 1762, 4487 | 26.67 × 26.67 | 19.37 | 3.23 |
+| M-1822 | 620 | 209 | 2726, 3796, 3174, 4287 | 21.59 × 21.84 | 21.60 | 3.60 |
+
+Leaf 201 JP2 SHA-256: `55d344c86921ed06929751a7fee0e844451fc3f75743a1e888ca4471d083f054`. The [sealed source check](PLATE_SOURCE_CHECK.md) has SHA-256 `c656c0adafda9ac9257230b18c557a3afab4cec5f239d90c4b0e0af4d471220e`. Both estimates are under the 10 effective px/mm recovery gate. The plate labels were inspected for provenance. No new glyph ratings were made. The exact-object identifiers for a different source are DK 4161 (M-326), DK 6267 (M-1822) and DK 962 (M-169). [Plate XCVIII](https://archive.org/details/in.gov.ignca.9954/page/n209) · [Prior scan audit](../plate_corpus/RESULTS_v2.md)
