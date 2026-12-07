@@ -1,0 +1,19 @@
+# U5 photo check
+
+**Inconclusive.** The blind reader could not isolate the target mark on either of the two Mohenjo-daro seals for which we located photos. The mirror and different-layout controls were identified correctly. The photos do not justify treating the reversed Wells pair as the Chanhu-daro end mark.
+
+| Object | Photo | Blind crop | Observation |
+|---|---|---|---|
+| M-169 (2694.1) | CISI 1, PDF p. 86, impression a | Q6 | Faint verticals and a possible joining top bar. It is unclear which lines are cut strokes. |
+| M-326 (2844.3) | CISI 1, PDF p. 118, impression c | Q3 | Two short dashes, with a higher diagonal and a clipped angular form whose boundary is uncertain. |
+| M-1822 (2329.1) | Photo unlocated in the two local CISI volumes | — | No rating. |
+| C-53 (71.1, CH 3051) | Mackay, plate LI.24, orientation unconfirmed | Q4 | Three separate strokes of similar height on a common baseline. Two verticals share a narrow gap, and the third stroke slants across a wider gap. |
+| C-70 (70.1, CH 2848) | Mackay, plate LII.2, orientation unconfirmed | Q1 | Visible diagonals and verticals. The boundary between the mark and nearby strokes is unclear. |
+| C-76 (72.1, CH 3148) | Mackay, plate LI.13, orientation unconfirmed | Q8 | A long near-vertical and a shorter detached diagonal in the isolated crop. Edge fragments prevent a claim about the full original mark. |
+| Controls | Horizontal reflection of C-53 and neighboring two-tier strokes from M-169 | Q2, Q7 | Q2 matched Q4 after reflection. Q7's lower row was distinguished from the C-53 group by spacing and slant. |
+
+The sources cover only two of the three Mohenjo-daro targets and neither target could be rated confidently. The blind reader saw anonymous crops and recorded stroke geometry before the source key was opened. Photographic compatibility would concern graphic form only. The existing concentration of the transcribed M93 at Chanhu-daro remains a finding about edition labels. Whole-mark, two-numeral and reading-direction interpretations remain unresolved.
+
+## Reconstructing the packet
+
+Read the native CISI page images `v1-086-085.jpg` and `v1-118-117.jpg` from the carver-hands extraction. For M-169 extract (540, 330, 760, 537) and enlarge 3×, then crop Q6 (513, 0, 655, 172) and Q7 (249, 33, 389, 192). For M-326 extract (275, 720, 784, 945) and enlarge 3×, then crop Q3 (395, 405, 560, 520). In the NUFJ Mackay scans, use leaves 0419 and 0420. Extract C-53 (1425, 1408, 1805, 1615), C-76 (656, 950, 985, 1140) and C-70 (534, 322, 722, 471) respectively. Enlarge 2× and crop Q4 (20, 269, 132, 371), Q8 (35, 180, 152, 319) and Q1 (192, 116, 310, 223). Q2 reflects Q4 across its vertical axis. Coordinates are left, top, right, bottom in pixels. No plate images are redistributed. [CISI volume 1](https://rarebooksocietyofindia.org/book_archive/CorpusVol1.pdf) · [Mackay excavation plates](https://archive.org/details/nufj-chanhu-daro-excavations-1935-36-by-ernest-j-h-mack)
