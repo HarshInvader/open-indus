@@ -35,7 +35,7 @@ A title search of Internet Archive found the two relevant CISI uploads. Their or
 
 ### Mackay plate resolution
 
-**M-326 also has a published impression. Both Mackay targets fall below the recovery gate.** The CISI register gives DK 4161 for M-326. Mackay's register gives that field number for no. 405, and plate XCIV prints the numbered group. No. 407 on the same plate matches the locator in the independent plate audit. [CISI register](../old_registers/cisi_basic.csv) · [Mackay register](../old_registers/fem_seals.csv) · [Plate XCIV](https://archive.org/details/in.gov.ignca.9954/page/n201)
+**M-326 also has a published impression. Both Mackay targets fall below the recovery gate.** The CISI register gives DK 4161 for M-326. Mackay's register gives that field number for no. 405, and plate XCIV prints the numbered group. No. 407 on the same plate matches the locator in the independent plate audit. [CISI register extraction](../old_registers/parse_cisi.py) · [Mackay register](../old_registers/fem_seals.csv) · [Plate XCIV](https://archive.org/details/in.gov.ignca.9954/page/n201)
 
 The graded source check used the original JP2s and the [existing enlargement detector](../plate_corpus/v2_effres.py). Crop boxes are native pixel coordinates, left, top, right, bottom. The detector finds sixfold pixel replication on both exact crops, in line with the earlier plate audit. The approximate crop sizes and published object dimensions yield the following estimates.
 
