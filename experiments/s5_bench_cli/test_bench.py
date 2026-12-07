@@ -9,6 +9,8 @@ It also records a known limit found in review: a wrong key hill-climbed on the w
 (test_d). If a stricter, pre-registered pass rule is added later, test_d is the test that should flip.
 """
 import json, random, sys, unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -98,6 +100,31 @@ class PlantedKey(unittest.TestCase):
         self.assertEqual(key, {"M1": "pa", "M2": "ki"})
         self.assertEqual(len(problems), 2)
         self.assertEqual(len(sha), 64)
+
+
+class SmallSubmissions(unittest.TestCase):
+    def test_sparse_key_reports_insufficient_coverage(self):
+        with TemporaryDirectory() as tmp:
+            key, lexicon, out = (Path(tmp) / name for name in ("key.csv", "words.txt", "result.json"))
+            key.write_text("sign,value\nM417,ka\n", encoding="utf-8")
+            lexicon.write_text("kana\n", encoding="utf-8")
+            with patch.object(B, "m77_split", return_value=([["M417", "M2"]], [["M417", "M3"]])):
+                B.main([str(key), "--lexicon", str(lexicon), "--out", str(out), "--quick"])
+            result = json.loads(out.read_text())
+        self.assertFalse(result["passes"])
+        self.assertIn("insufficient coverage", result["verdict"])
+        for score in result["scores"].values():
+            self.assertIsNone(score["heldout"])
+            self.assertIsNone(score["N1_p"])
+
+    def test_unquoted_alternatives_are_rejected_as_extra_fields(self):
+        with TemporaryDirectory() as tmp:
+            key = Path(tmp) / "key.csv"
+            key.write_text("sign,value\nM1,pa,ka\nM2,ki\n", encoding="utf-8")
+            readings, _, warnings = B.load_key(key)
+        self.assertEqual(readings, {"M2": "ki"})
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("extra fields", warnings[0])
 
 
 if __name__ == "__main__":

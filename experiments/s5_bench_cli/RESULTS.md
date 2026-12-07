@@ -28,7 +28,7 @@ The tool prints the key's SHA-256 first, then scores the key on held-out texts. 
 | N2 | 3 restarts × 2 noise corpora (unigram-shuffled, Markov) of keys hill-climbed (3,000 swaps) with the key's own values, scored on noise held-out. Keys fitted on real dev and scored on real held-out are reported too. |
 | Pass | For a score: N1 p < 0.025 **and** above every N2 key. The key passes if either score passes. |
 
-Every report says the bench can refute a key but not confirm one. It also warns when a key is too small for N1 (a frequency bin with fewer than 2 signs) or covers under 5% of held-out tokens.
+Every report says the bench can refute a key but not confirm one. It also warns when a key is too small for N1 (a frequency bin with fewer than 2 signs) or covers under 5% of held-out tokens. With no adjacent keyed signs on held-out texts, it reports insufficient coverage and writes unavailable scores as JSON null.
 
 ## Acceptance check 1: planted key (`test_bench.py`)
 
@@ -42,7 +42,7 @@ The synthetic language has 40 CV syllables and 300 words of 2 to 3 syllables wit
 
 The fitted key was hill-climbed from a deranged start with the bench's own swap search (20,000 swaps on W, working texts only). This row is a known limit, not a pass mark: if a stricter rule is adopted, it is the test that should flip.
 
-The test also checks that two runs with the same seed give identical JSON, and that the CSV reader rejects bad rows: a repeated sign, an empty value, or several alternatives in one cell. All 6 tests pass in about 56 seconds.
+The test also checks that two runs with the same seed give identical JSON, and that the CSV reader rejects bad rows: a repeated sign, an empty value, or several alternatives in one cell. The suite also tests unquoted extra CSV fields and a sparse key with no scorable junctions.
 
 J has no power in this planted language, by construction. Every syllable is CV, so every junction is vowel-to-consonant whatever the key. That is a limit of the toy language, not of the score. It is also a reminder that J measures only phonotactics at sign boundaries.
 
@@ -61,7 +61,7 @@ The key is K185 (200 signs, HIGH confidence, first reading per sign); 187 of the
 
 - **A fitted wrong key can pass** (see the conclusion). Treat a pass as "worth a red team" only if the key was fixed without looking at these texts.
 - **The bench can refute a key, not confirm one.** `bench_pierson`'s planted Tamil corpus showed that single-junction scores have little power on real-language data at this size. The planted check here uses a cleaner toy language, so passing it shows the machinery works. It does not show the bench can find a true historical key.
-- **Values are compared as plain letters.** Diacritics are stripped and case is ignored. A cell with alternatives (`pa/ka`, `pa|ka`, `pa, ka`, `pa ka`) is rejected with a warning and the row is skipped. Before review it was silently joined into `paka`.
+- **Values are compared as plain letters.** Diacritics are stripped and case is ignored. A cell with alternatives (`pa/ka`, `pa|ka`, `pa, ka`, `pa ka`) is rejected with a warning and the row is skipped. Unquoted extra CSV columns also cause the row to be skipped.
 - **The dictionary is the submitter's choice.** A huge or permissive word list inflates W for every key, real and null alike. N1 and N2 use the same list, so the comparison stays fair, but scores from different lexicons should not be compared with each other.
 - Python 3.13.18, pinned packages. Deterministic for a given `--seed`.
 

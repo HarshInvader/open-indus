@@ -55,6 +55,9 @@ def load_key(path, signlist="M77"):
     pre = "M" if signlist == "M77" else "W"
     key, problems = {}, []
     for n, r in enumerate(rows, 2):
+        if None in r:
+            problems.append(f"line {n}: expected one CSV value per sign; extra fields found (row skipped)")
+            continue
         s = (r["sign"] or "").strip().upper()
         if s.isdigit(): s = f"{pre}{int(s)}" if pre == "M" else f"W{int(s):03d}"
         if not s.startswith(pre): problems.append(f"line {n}: sign {r['sign']!r} is not a {signlist} number"); continue
@@ -71,7 +74,8 @@ def load_key(path, signlist="M77"):
 
 
 def load_lexicon(path, minlen=3):
-    words = {strip(l.split("\t")[0]) for l in open(path, encoding="utf-8")}
+    with open(path, encoding="utf-8") as stream:
+        words = {strip(line.split("\t")[0]) for line in stream}
     return {w for w in words if len(w) >= minlen}
 
 
@@ -226,6 +230,12 @@ def bench(key, lex, dev, ho, nperm=1000, iters=3000, restarts=3, seed=1977, log=
     noise_corpora = {n: (f(dev, random.Random(f"{seed}:{n}:dev")), f(ho, random.Random(f"{seed}:{n}:ho"))) for n, f in noise.items()}
     for w in SCORES:
         obs = S_ho.score(keyed, w)
+        if obs != obs:
+            out["scores"][w] = dict(heldout=None, N1_mean=None, N1_p=None, N2_noise_fitted_heldout={},
+                                    N2_max=None, fitted_on_real_dev_scored_on_heldout=[], beats_all_N2=False,
+                                    passes=False)
+            log(f"  {w}: insufficient coverage (no adjacent keyed signs in held-out texts)")
+            continue
         null = [S_ho.score(permute_key(keyed, bins, rng), w) for _ in range(nperm)]
         valid = [x for x in null if x == x]
         p1 = (1 + sum(x >= obs for x in valid)) / (len(valid) + 1) if obs == obs and valid else 1.0
@@ -235,13 +245,15 @@ def bench(key, lex, dev, ho, nperm=1000, iters=3000, restarts=3, seed=1977, log=
             for k in range(restarts):
                 start = permute_key(keyed, [sorted(keyed)], rng)
                 fk, _ = fit_key(Scorer(nd, lex, lp, floor), start, w, rng, iters)
-                vals.append(Scorer(nh, lex, lp, floor).score(fk, w))
+                score = Scorer(nh, lex, lp, floor).score(fk, w)
+                vals.append(score if score == score else None)
             n2[n] = vals
         real_fit = []
         for k in range(restarts):
             fk, _ = fit_key(Scorer(dev, lex, lp, floor), permute_key(keyed, [sorted(keyed)], rng), w, rng, iters)
-            real_fit.append(S_ho.score(fk, w))
-        n2_all = [x for v in n2.values() for x in v if x == x]
+            score = S_ho.score(fk, w)
+            real_fit.append(score if score == score else None)
+        n2_all = [x for v in n2.values() for x in v if x is not None]
         beats_n2 = bool(obs == obs and n2_all and obs > max(n2_all))
         out["scores"][w] = dict(heldout=obs, N1_mean=sum(valid) / len(valid) if valid else None, N1_p=p1,
                                 N2_noise_fitted_heldout=n2, N2_max=max(n2_all) if n2_all else None,
@@ -260,6 +272,8 @@ def bench(key, lex, dev, ho, nperm=1000, iters=3000, restarts=3, seed=1977, log=
     out["verdict"] = ("passes the bench: send it to the red team. A pass is not a decipherment, and " + FITTED_KEY_CAVEAT
                       if out["passes"]
                       else "does not pass the bench: no score beats both its own shuffled values and noise-fitted keys")
+    if all(v["heldout"] is None for v in out["scores"].values()):
+        out["verdict"] = "insufficient coverage: no adjacent keyed signs in held-out texts"
     out["caveat"] = FITTED_KEY_CAVEAT
     return out
 
@@ -283,7 +297,8 @@ def main(argv=None):
                quick=a.quick, note="The bench can refute a key, not confirm one.")
     print("verdict:", res["verdict"])
     if a.out:
-        with open(a.out, "w") as fh: json.dump(res, fh, indent=1)
+        with open(a.out, "w") as fh:
+            json.dump(res, fh, indent=1, allow_nan=False)
         print("written", a.out)
     return res
 
