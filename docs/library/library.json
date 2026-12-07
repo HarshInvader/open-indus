@@ -1,6 +1,6 @@
 {
  "_about": "Open Indus paper library. Every number is from the paper as opened (read_depth says how far). verified = the DOI or landing page was opened. Built by the paperwatch library run; regenerate LIBRARY.md with docs/library/make_index.py.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "entries": [
   {
    "id": "kesarwani-2026-dholavira-isotopes",
@@ -3362,23 +3362,23 @@
    "authors": "Aoudia M, Balouch M, Bayoumy A, Zualkernan I",
    "date": "2026-12-07",
    "year": 2026,
-   "doi": null,
+   "doi": "10.5281/zenodo.24938813",
    "kind": "Conference paper",
    "venue": "Zenodo 24938813 (code: Zenodo 24938556, github.com/Meriiem/harappan-seal-inpainting v1.0)",
    "title": "Multi-Model Deep Generative Restoration of Harappan Seals Using Advanced Architectures",
    "url": "https://zenodo.org/records/24938813",
    "topic": "corpus-data",
    "relevance": "context",
-   "read_depth": "abstract",
+   "read_depth": "full",
    "question": "Which deep inpainting model best fills in missing parts of Harappan seal images?",
    "tried": "Seven inpainting architectures trained on seal photos with synthetic damage masks.",
-   "method_data": "A manually curated set of 1,058 digitised seal images; synthetic masks; PSNR, SSIM and LPIPS; a separate masked-region evaluation of compact models, pretrained LaMa and Telea with a split based on visual similarity.",
+   "method_data": "1,058 images of seals and impressions from digitized CISI volumes 1 and 2. Seven models were tested on synthetic masks using whole-image metrics. A separate evaluation measured the masked region and grouped visually similar images before splitting.",
    "key_results": "RFA-Net had the highest PSNR and SSIM in grayscale and colour; Pix2Pix the lowest LPIPS in colour. The authors note that whole-image scores copy the unmasked pixels and so do not isolate reconstruction quality, and that the study does not establish the archaeological accuracy of any reconstructed sign.",
-   "limits": "Synthetic damage only; the image set's sources and licence are not stated in the record. Whole-image metrics are inflated by unmasked pixels, as the authors say.",
-   "ideas_for_us": "A caution, not a data source: inpainted signs must never enter a sign corpus or a sign-frequency test, because a model trained on common signs will restore common signs. If anyone uses restored seals, the sign reading has to come from the undamaged original.",
+   "limits": "§§3.1 and 5 report incomplete catalogue IDs and no reliable seal-versus-impression labels. Five naturally fragmented examples lack intact references. No epigrapher validated the reconstructed signs. Source images were withheld because redistribution permission was unestablished.",
+   "ideas_for_us": "No gate reopens. The study supplies no new primary photos, blind expert sign boxes, or catalogue-linked sign readings. Use generated completions only as labelled illustrations.",
    "added": "2026-12-07",
    "in_news": false,
-   "source": "paper watch 2026-12-07 (Zenodo record description)",
+   "source": "Full Zenodo PDF, version 2.0, checked 2026-12-08",
    "touches": [
     "carver_hands"
    ],
@@ -3401,11 +3401,11 @@
    "tried": "Modern and ancient mitogenomes traced to the IVC period and to Near Eastern sources.",
    "method_data": "7,284 modern complete mitochondrial genomes from South Asia and nearby, including 209 new Hazarewals from northern Pakistan, integrated with published ancient mitogenomes from the IVC, Neolithic Near East and post-IVC groups.",
    "key_results": "About 30.15% of South Asian maternal lineages (392/1300), represented by M30b and U2b2, coalesce in the IVC period and trace back to local Paleolithic lineages. Near Eastern components in R2, T2c and U7 are read as demic diffusion of farming. In the late Harappan period, effective population sizes near Harappa and Mohenjo-daro stayed stable while others declined.",
-   "limits": "(abstract only; paywalled) Mostly modern mtDNA, which is maternal only; coalescence dates are not admixture dates. Nothing on language.",
-   "ideas_for_us": "Context for the language question: maternal continuity says nothing direct about which language the script wrote. It does not change mismatch_study, which uses the Rakhigarhi genome only as background.",
+   "limits": "Publisher abstract only. The study combines mostly modern maternal genomes with existing ancient data. Coalescence dates do not date language shifts.",
+   "ideas_for_us": "No gate reopens. The maternal ancestry estimates supply population-history context. The mismatch study gets no new evidence to rank candidate languages or change their weights.",
    "added": "2026-12-07",
    "in_news": false,
-   "source": "paper watch 2026-12-07 (Springer abstract)",
+   "source": "Springer publisher abstract, checked 2026-12-08",
    "touches": [
     "mismatch_study"
    ],
