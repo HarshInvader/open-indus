@@ -61,11 +61,13 @@ We make no claim about the meaning or sound of any sign, nor about any language.
 \section{Data and procedures}
 \label{sec:data}
 
-\paragraph{Editions.} Our digital copy of M77 has 3,573 lines, 13,372 sign tokens and 417 signs, matching the published totals. ICIT has 5,679 inscriptions in reading order. About 90\% of ICIT comes from sites M77 already covers, so ICIT is mostly a second reading of the same objects rather than new data.
+\paragraph{Editions.} Our digital copy of M77 has 3,573 lines, 13,372 sign tokens and 417 signs, matching the published totals. ICIT has 5,679 inscriptions in reading order. About 90\% of ICIT comes from sites M77 already covers, so ICIT is mostly a second reading of the same objects rather than new data. Counting sign tokens on all records gives 13,372 in M77 and 18,044 under 712 observed Wells labels in ICIT. The Parpola-derived sensitivity check applies one supported merge to M77. Its 416 labels describe that recoding. % docs/SIGNLIST_COUNTS.md
 
 \paragraph{Distinct texts and families.} Moulded tablets repeat one text many times, so we count distinct sign sequences: M77 has 2,270. We join two distinct texts into one \emph{family} if they are within one sign edit of each other (both texts of four or more signs), or if one contains the other as a contiguous run (the shorter of three or more signs). The 2,270 texts form 1,477 families.
 
 \paragraph{Procedures.} Confirmatory tests were written up before they were run, naming the statistic, the null distribution, the pass bar and the minimum sample. The write-up and its scripts were hashed (SHA-256) into a public file before any outcome was computed. The main positive results were then attacked by a separate analyst who had read the original results and code but wrote new code, and who pre-registered their own kill criteria. Section~\ref{sec:checks} reports one such attack. Exceptions are logged in the repository's prediction registry; of the tests reported here, the write-up for the language classifier was hashed only after it had been run, and the short-label write-up was amended after hashing.
+
+\paragraph{Numerical reproducibility.} The round-seal benchmark now uses a fixed analysis seed and a pinned historical ledger for each archived sweep. A subsequent audit reproduced all reported ledger values in the three hash-seed runs at the fixed analysis seed and in one run of the higher-precision lexicon test. The three hash-seed reruns were byte-identical on the audit machine. Differences from the original raw output were below $9\times10^{-18}$. The audit reused the existing inscriptions. % docs/RESEARCH_STATE.md, 2026-12-08 PR #5 audit
 
 \section{Agreement between the editions}
 \label{sec:editions}

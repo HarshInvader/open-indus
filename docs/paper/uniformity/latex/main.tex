@@ -210,10 +210,11 @@ We list it in Table~\ref{tab:floors} and do not discount it further.
 
 \begin{table}[t]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Every floor tried. $\Delta$ = between $-$ floor (median), where the floor is a within-site split or, in the three rows marked so, the shuffled-label null; 95\% CI from 200 pool-level bootstrap replicates where run (five draws each, or 20 for the joint rows). Bootstrap medians differ slightly from the single-run step-2 values quoted in the text. The Chanhu-daro rows show $\Delta_{\mathrm{floor}}$, the gap above the within-site floor, not the smaller $\Delta_{\mathrm{cons}}$ quoted for Chanhu-daro in the text. ``Primary'' names the pre-registration in which a floor was primary. Sources: \nolinkurl{experiments/uniformity_paper/revision/RESULTS.md} (R1), \nolinkurl{experiments/uniformity_referee_checks/RESULTS.md} (joint and Harappa rows), \texttt{redteam\_uniformity\_step1}, \nolinkurl{uniformity_paper/step1} and \texttt{step2} RESULTS.}
 \label{tab:floors}
-\begin{tabularx}{\textwidth}{lXrrl}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrrl}
 \toprule
 Contrast & Floor & $n$ & $\Delta$ & 95\% CI \\
 \midrule
@@ -376,11 +377,12 @@ Part of the gap comes from one sign.
 \sign{M93} is on 20\% of Chanhu-daro seals and on none of 251 Harappa seals and 1,026 Mohenjo-daro seals in M77. % CD (sign profile)
 This restriction is not new: all 11 occurrences in M77 are Chanhu-daro texts (10 seals, 1 sealing), so it can be read off the 1977 concordance \citep{mahadevan1977}. % REV (R6 listing); data/m77_texts.jsonl
 ICIT writes the same final line as two common signs, \sign{W031} \sign{W032}; seal texts ending exactly so are 5 of 59 at Chanhu-daro, 0 of 440 at Harappa and 0 of 1,352 at Mohenjo-daro. % REV (R6 listing)
-The reversed pair \sign{W032} \sign{W031} occurs on 3 Mohenjo-daro seals and 6 Harappa tablets; whether it is the same mark read the other way needs the photographs, and we have not tested it. % docs/paper/uniformity/LITERATURE.md L111; queued in docs/RESEARCH_STATE.md
+The reversed pair \sign{W032} \sign{W031} occurs on 3 Mohenjo-daro seals and 6 Harappa tablets in ICIT. % docs/paper/uniformity/LITERATURE.md L111
+A blind photo check used two available Mohenjo-daro impressions and three catalogue-linked Chanhu-daro reference crops. The reader recognised both visual controls but could not isolate the target mark on either Mohenjo-daro impression. The identity of the reversed pair remains unresolved. % experiments/u5_photo_check/RESULTS.md
 Recoding \sign{M93} as its nearest neighbours (\sign{M94}, \sign{M89}, or the ICIT reading \sign{M86} \sign{M87}) leaves the gap in place ($\Delta_{\mathrm{cons}}$ +0.06 to +0.17). % REV (R6 merge table)
 Dropping it lowers the gap by about 45\%, to +0.088 against Harappa and +0.056 against Mohenjo-daro, short of the pre-registered ``half'' rule. % REV (R6)
 \sign{M93} explains part of the gap, not all of it.
-% TODO: check every M93 against the CISI photographs (ligature vs numeral pair; the two suspect links); object ids are in docs/HUMAN_LEADS.md. Needs a human; not done in this pass.
+% The remaining M93 objects and suspect register links are listed in docs/HUMAN_LEADS.md.
 Only 1 of 50 M77 Chanhu-daro seals lies at the Jhukar levels, and dropping it changes nothing; a depth split within the site has no power (gates 26\% and 16\%). % CD (period, T1b); Mackay 1943: 143
 \citet[pp.~145--149]{mackay1943} records local seal-making at Chanhu-daro and ``one new sign at least''.
 

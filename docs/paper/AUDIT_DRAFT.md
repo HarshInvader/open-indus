@@ -59,7 +59,7 @@ Positive results go to a separate agent who did not run the original. The red te
 
 ### 3.6 Robustness to the sign list and to reading errors
 
-The headline tests were re-run under 12 alternative sign lists, including the Wells list and lists built by clustering sign images. <!-- src: README.md --> They were also re-run on the signs both editions agree on, on Wells and Fuls's own readings, and under noise that copies the measured disagreement pattern. <!-- src: experiments/consensus_corpus/RESULTS.md -->
+The headline tests were re-run under 12 alternative sign lists, including the Wells list and lists built by clustering sign images. <!-- src: README.md --> They were also re-run on the signs both editions agree on, on Wells and Fuls's own readings, and under noise that copies the measured disagreement pattern. <!-- src: experiments/consensus_corpus/RESULTS.md --> The normalized Mahadevan edition has 417 observed labels and 13,372 sign tokens across all records. Wells has 712 labels and 18,044 sign tokens. The partial Parpola-derived mapping applies one supported merger to Mahadevan and gives 416 labels. The editions differ in their text coverage as well as their coding. <!-- src: docs/SIGNLIST_COUNTS.md -->
 
 ## 4. Results
 
@@ -99,7 +99,7 @@ The findings below survived an independent reimplementation, a re-test on the ve
 
 **Ticked fish take the closing slot.** Fish signs with corner ticks end the text far more often than plain fish signs. On complete single-line held-out texts, 9 of 16 ticked fish are final against 2% of plain fish, p = 0.006. <!-- src: experiments/audit_followups/RESULTS.md --> The effect size is the same under every sign list, but the p-value misses 0.05 when the fish are lumped. Across all tests the clean held-out result has q = 0.54. <!-- src: README.md --> The sample is small: 13 of the 16 held-out tokens are from Mohenjo-daro. <!-- src: README.md --> "Closing" assumes the reading direction is known text by text.
 
-**Round Gulf-type seals break Indus sign order.** Gulf seals carry +2.17 bits per sign of order excess (95% CI 1.63-2.70). <!-- src: README.md --> After a label error was fixed, 8 round seals from the Indus region break order about as much: foreign against home round seals differ by +0.11 bits, p = 0.68. <!-- src: README.md --> So the effect belongs to the round seal type, wherever found. It fits another language, a round-seal genre in the Indus language or pseudo-writing, and the data cannot separate these. With n = 8, it is the smallest sample among the findings. <!-- src: README.md -->
+**Round Gulf-type seals break Indus sign order.** Gulf seals carry +2.17 bits per sign of order excess (95% CI 1.63-2.70). <!-- src: README.md --> After a label error was fixed, 8 round seals from the Indus region break order about as much: foreign against home round seals differ by +0.11 bits, p = 0.68. <!-- src: README.md --> So the effect belongs to the round seal type, wherever found. It fits another language, a round-seal genre in the Indus language or pseudo-writing, and the data cannot separate these. With n = 8, it is the smallest sample among the findings. <!-- src: README.md --> A subsequent audit reproduced the archived round-seal p = 0.000183 and q = 0.0143 across all tests at a fixed analysis seed. Three different Python hash seeds gave byte-identical output on the audit machine. This tests numerical reproducibility on the same data. <!-- src: docs/RESEARCH_STATE.md; experiments/s6_q_determinism/RESULTS.md -->
 
 **Six plus fish is a fixed expression.** The two-tier six sign M109 is followed by the fish M59 in 7 of 10 clean held-out cases against a base rate of 3.1%, p = 2.8e-9. <!-- src: experiments/revalidation/RESULTS.md --> It misses its bar under a coarse sign list that lumps signs. <!-- src: docs/ASSUMPTIONS.md -->
 
@@ -141,7 +141,7 @@ Scoring is triggered by any of: the third volume of the Corpus of Indus Seals an
 
 ## 7. Limitations
 
-**The corpus is small and its readings uncertain.** About 13% of signs differ between editions on the best-documented objects, and errors both editors share are invisible. <!-- src: README.md --> ICIT is not independent data. No sign list has been built from photographs by an independent team, and the iconic judgements of sign drawings were not blind.
+**The corpus is small and its readings uncertain.** About 13% of signs differ between editions on the best-documented objects, and errors both editors share are invisible. <!-- src: README.md --> ICIT is not independent data. No sign list has been built from photographs by an independent team, and the iconic judgements of sign drawings were not blind. A blind check could not securely isolate the alleged reversed stroke pair on either available Mohenjo-daro impression. The Chanhu-daro concentration is a result about transcribed sign identities. It leaves the graphic identity of the reversed pair unresolved. <!-- src: experiments/u5_photo_check/RESULTS.md -->
 
 **Held-out reuse.** The same held-out set has served dozens of experiments since the first cycle. Later tests were designed knowing earlier held-out results, so late-cycle held-out p-values may be optimistic. <!-- src: docs/ASSUMPTIONS.md --> Family splitting catches near-copies, not shared formulae such as the M162 count frame.
 
@@ -177,10 +177,10 @@ Wells, B. K. and Fuls, A. *Interactive Corpus of Indus Texts* (ICIT), online dat
 
 ## Numbers audit
 
-Generated by `scripts/audit_paper_numbers.py`. Numbers checked: 230. Mismatches: 0. Missing source files: 0.
+Generated by `scripts/audit_paper_numbers.py`. Numbers checked: 237. Mismatches: 0. Missing source files: 0.
 
 The check is mechanical: a number passes if it appears in the file its sentence cites. It does not prove the number means the same thing there; that was checked by reading.
 
-Single-digit numbers pass on presence alone, which is weak evidence: 24 of the 230 checks. These were also read against their sources by hand.
+Single-digit numbers pass on presence alone, which is weak evidence: 24 of the 237 checks. These were also read against their sources by hand.
 
 No mismatches.
