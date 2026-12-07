@@ -21,7 +21,9 @@
 #   * Many scripts iterate over sets, so their permutation p-values move slightly with the hash seed.
 #     The original runs did not fix it. This script fixes PYTHONHASHSEED=0 so that re-runs agree
 #     with each other; values can differ from RESULTS.md within that noise (docs/REPRO_REPORT.md).
-#     The headline scripts are started with -P -s, not -I, because -I makes Python ignore the seed.
+#     The headline scripts and the corpus rebuild are started with -P -s, not -I, because -I implies -E,
+#     under which Python ignores PYTHONHASHSEED. -P -s keep the rest of isolated mode (no user
+#     site-packages, script directory not put first on sys.path); run() also clears PYTHON* variables.
 #   * Skipped here (heavy, network or human raters): decipherability/run_grid.py, cognate_decipher
 #     c1-c4, language/b3_sim.py, phonetic_grid sweeps, substitution/run_power.py, iconography i1-i5,
 #     language/fetch_vocab.py, decipherability/fetch_wiki.py, and every cycle-4+ experiment not cited
@@ -38,7 +40,7 @@ fail=0
 
 echo "== 1. corpus rebuild (into $WORK/_corpus) =="
 mkdir -p "$WORK/_corpus"
-"$PY" -I -c "
+"$PY" -s -P -c "
 import sys; sys.path.insert(0, '$REPO/corpus'); import build
 from pathlib import Path
 build.OUT = Path('$WORK/_corpus')
