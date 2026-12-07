@@ -1,11 +1,11 @@
 # Open Indus paper library
 
-Generated from `library.json` (updated 2026-11-25) by `make_index.py`. Do not edit by hand.
+Generated from `library.json` (updated 2026-12-07) by `make_index.py`. Do not edit by hand.
 
-- **122 papers**: 30 core, 43 useful, 47 context.
-- Read in full: 63. Abstract only: 52.
+- **124 papers**: 30 core, 43 useful, 49 context.
+- Read in full: 63. Abstract only: 54.
 - Not verified (DOI or page not opened, or content from a search summary): 9.
-- Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`.
+- Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`, `rahman-2026-ivc-matrilineal-mtdna`.
 
 Each entry in `library.json` has the full analysis: question, what they tried, method and data, key results, limits, ideas for us, and which of our studies it touches. The site renders it at `library.html`.
 
@@ -98,7 +98,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Minoan Cryptanalysis: Computational Approaches to Deciphering Linear A and Assessing Its Connections with Language Families from the Mediterranean and the Black Sea Areas](https://doi.org/10.3390/info15020073), Nepal and Perono Cacciafoco (unverified) | 2024 | abstract | context | mismatch_study, crib_attack | A clear case for our wrong-language-null standard: every candidate language produced matches. Our boundary can say how many anchors a Luwian-distance model would need before such matches mean anything. |
 | [Learning the character inventories of undeciphered scripts using unsupervised deep clustering](https://aclanthology.org/2023.cawl-1.11/), Born, Monroe, Kelley and Sarkar | 2023 | abstract | context | signlist_robustness | A positive-control method if the Indus sign list question is reopened. |
 
-## Corpora, sign lists and tools (7)
+## Corpora, sign lists and tools (8)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -109,6 +109,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [SigLA: the signs of Linear A (database paper)](https://sigla.phis.me/paper.pdf), Salgarella and Castellan | 2021 | full | context |  | Same logic as our functional reading; no new test. |
 | [Indus sign variants argued to be one sign (Wells pairs)](https://doi.org/10.1057/s41599-021-00713-0), Daggumati S; Revesz PZ | 2021 | section | context | local_hands, carver_hands | A list of candidate allograph pairs that any variant study could test under a null. |
 | [Interactive Indus Script Database: user documentation](https://www.epigraphica.de/indus/help_onlinedatabase.pdf), Fuls A | 2010 | section | context | local_hands, carver_hands | Explains why period cannot be used as a factor: only 216 of 550 audit tokens carry a period label. |
+| [Multi-Model Deep Generative Restoration of Harappan Seals Using Advanced Architectures](https://zenodo.org/records/24938813), Aoudia M, Balouch M, Bayoumy A, Zualkernan I | 2026 | abstract | context | carver_hands | A caution, not a data source: inpainted signs must never enter a sign corpus or a sign-frequency test, because a model trained on common signs will restore common signs. If anyone uses restored seals, the sign reading ha |
 
 ## Seals, weights and administration (9)
 
@@ -171,7 +172,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Origin of the Harappan Ernestites: geochemical insights into provenance and fabrication (with 2026 comment and reply)](https://doi.org/10.1038/s40494-025-02147-2), Mahala MK, Ray JS, Kanungo AK, et al.; comment Khaliq A; reply Mahala et al. | 2025 | full | context | site_signal | Bead-drill technology is a craft marker; Ernestite drills found at sites can be a site covariate (craft-production centre) when testing whether seal sign use differs at manufacturing sites. |
 | [A Persian Gulf seal on an Old Babylonian mercantile agreement (AS 16)](https://isac.uchicago.edu/publications/studies-honor-benno-landsberger-his-birthday), Hallo WW; Buchanan B | 1965 | section | core | anchor_crossread, unread_sealer_shortlist, anchor_sources_scope | The one known Gulf stamp on a dated cuneiform tablet is not an Indus anchor as published: it has no stated Indus signs, and the sealer is only inferred. Any anchor route needs new photographs or an unpublished archive. |
 
-## People: ancient DNA and bodies (5)
+## People: ancient DNA and bodies (6)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -180,3 +181,4 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Holocene North Asian gene flow and cryptic substructure in the genome history of Nilgiri tribes](https://doi.org/10.64898/2026.09.09.750264), Desai S, Tharu MK, Pandey PS, Welikala AHJ, Tamang R, Chaubey G | 2026 | abstract | context | mismatch_study | Shows Indus-Periphery-related ancestry is high in some South Dravidian-speaking groups, consistent with (not proof of) a Dravidian-Indus link. For the mismatch study: a weak prior only; do not weight language-family hypo |
 | [Comparative Stature Estimation and Skeletal Robusticity in the Indus Valley Civilization Populations: Long Bone Evidence from Three Sites](https://doi.org/10.21203/rs.3.rs-11314272/v1), Gautam M, Bhattacharya N, Chanu YN, Das S, Kotal M, Ghosh Roy A, Harashawaradhana | 2026 | full | context | site_signal | Mainly a caution: do not cite these statures as fact. The skeletal collection list (Rupar, Kalibangan, Lothal at AnSI Kolkata) could be a future source of site-level bioarchaeology covariates. |
 | [Dental microwear from the Harappan sites of Juna Khatiya and Rakhigarhi, India](https://doi.org/10.1016/j.jasrep.2026.105932), Yhome RR, Rajesh SV, Rai N, Shinde VS, Abhayan GS, Conesa FC, Garcia-Granero JJ, Bhandari S, Tilva PP, Ungar PS (unverified) | 2026 | abstract | context | site_signal | Minor for the script. Shows Juna Khatiya (Kutch) and Rakhigarhi skeletal series are available for site-level covariates. |
+| [The matrilineal genetic legacy of Near Eastern Neolithic farmers in South Asia points to a complex history of the Indus Valley Civilization](https://doi.org/10.1007/s00439-026-02896-5), Rahman Z, Gao Z, Khan S, Ahmed I, Ma S, Abbas S, Kong Q, Li Y | 2026 | abstract | context | mismatch_study | Context for the language question: maternal continuity says nothing direct about which language the script wrote. It does not change mismatch_study, which uses the Rakhigarhi genome only as background. |
