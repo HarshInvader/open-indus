@@ -1,0 +1,78 @@
+{
+  "planted": {
+    "screen_r": 0.9559407000231517,
+    "flattened_r": 0.8281815059774547,
+    "passed": true
+  },
+  "controls": [
+    {
+      "page": 80,
+      "leaf": 79,
+      "id": "M-134",
+      "layout_r": 0.8819,
+      "passed": false,
+      "bounds": [
+        296,
+        1798,
+        1644,
+        3241
+      ],
+      "nominal_px_mm": 23.099,
+      "grid_ratio": 1.33,
+      "factor": 2,
+      "effective_px_mm": 11.549,
+      "midgrey": 0.0675
+    },
+    {
+      "page": 82,
+      "leaf": 81,
+      "id": "M-147",
+      "layout_r": 0.611,
+      "passed": false
+    },
+    {
+      "page": 110,
+      "leaf": 109,
+      "id": "M-301",
+      "layout_r": 0.868,
+      "passed": false,
+      "bounds": [
+        2108,
+        1912,
+        3490,
+        3348
+      ],
+      "nominal_px_mm": 24.543,
+      "grid_ratio": 1.39,
+      "factor": 2,
+      "effective_px_mm": 12.271,
+      "midgrey": 0.0915
+    },
+    {
+      "page": 116,
+      "leaf": 115,
+      "id": "M-319",
+      "layout_r": 0.8433,
+      "passed": true,
+      "bounds": [
+        1860,
+        425,
+        3206,
+        1759
+      ],
+      "nominal_px_mm": 23.348,
+      "grid_ratio": 1.37,
+      "factor": 2,
+      "effective_px_mm": 11.674,
+      "midgrey": 0.1488
+    },
+    {
+      "page": 201,
+      "leaf": 200,
+      "id": "H-8",
+      "layout_r": 0.5749,
+      "passed": false
+    }
+  ],
+  "numeric_passes": 1
+}
