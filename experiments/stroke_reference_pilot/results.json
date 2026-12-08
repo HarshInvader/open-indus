@@ -1,0 +1,26 @@
+{
+  "scope": "Parpola 2010 figures 6 through 9",
+  "rule_sha256": "fa477959ff2a2eb3c0757df006561908615381bb8842b3d759dfbe3448bd579e",
+  "source_figures_checked": 4,
+  "independent_six_fish_anchors": 0,
+  "figures": {
+    "6": {
+      "caption": "H-902 B",
+      "plate_match": "H-912 B",
+      "cisi_printed_page": 339,
+      "cisi_pdf_page": 374,
+      "icit": "1793.2",
+      "sequence": ["W004", "W700", "W220"],
+      "exploratory_crop_r": {
+        "H-902 B": 0.151,
+        "H-912 A": 0.024,
+        "H-912 B": 0.607,
+        "H-912 A bis": -0.058,
+        "H-912 B bis": -0.139
+      }
+    },
+    "7": {"cisi": "M-410", "icit": "2906.1", "m77": 2133, "six_fish": false},
+    "8": {"cisi": "M-305", "icit": "2824.1", "m77": 2235, "six_fish": false},
+    "9": {"cisi": "H-9", "icit": "1070.1", "m77": 4009, "six_fish": false}
+  }
+}
