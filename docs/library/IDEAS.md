@@ -88,6 +88,13 @@ Drawn from `library.json` (2026-11-19). These are ideas, not studies. None has b
 - **Open data:** yes.
 - **Bears on:** the restoration benchmark, not the mismatch study.
 
+## 11. Do carvers sacrifice word-distinguishing signs when space runs out? (added 2026-12-12)
+- **Source:** `kummervold-2026-voynich-layout` (arXiv 2612.17262, full text). In Voynich, signs that separate words are overwritten at margins and context cannot restore them; in Latin and English recipes, context rescues about a fifth of masked endings.
+- **The variation:** take Indus texts that recur on objects with different field widths, and ask whether the cramped copies drop or merge signs that elsewhere separate distinct texts, against the length-matched capacity of each field. A written language should keep those signs, or drop only ones that the repeat context restores.
+- **What is untested:** we have tested where breaks fall (10b.10, 10b.27), not whether contrastive signs survive under space pressure. Space-driven picture/sign swaps on copper tablets are already known (10b.25), so that case is not new.
+- **Open data:** not enough. It needs measured field widths and confirmed repeats from photographs; the split_witness count gate found 25 eligible units against 200 needed.
+- **Bears on:** the language-or-not question; no current study. Reopen with the same material that would reopen 10b.27.
+
 ## Papers that should change a current plan (for the mismatch thread)
 
 1. **Korovina 2026.** Genre mismatch is large. PC1 should use the cipher's own genre, and genre pairs need a measured ΔH (idea 1).

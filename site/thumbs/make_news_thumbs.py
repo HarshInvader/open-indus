@@ -9,6 +9,7 @@ Run:  .venv/bin/python -I site/thumbs/make_news_thumbs.py        (writes site/as
 """
 import json
 import math
+import os
 import random
 import subprocess
 import sys
@@ -20,7 +21,7 @@ from PIL import Image
 SITE = Path(__file__).resolve().parents[1]
 SIGNS = SITE / "assets" / "signs"
 OUT = SITE / "assets" / "news"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")  # any headless Chromium
 W, H = 600, 400
 ACC = "#93B2E2"          # the site's accent in dark mode
 GROUND = "#1c1814"
@@ -632,7 +633,24 @@ def s_korovina():
     return board + near + far + acc("M314 206 H332", 3) + acc("M314 230 Q400 330 486 290", 2.6, "4 8")
 
 
+def s_kummervold():
+    """A manuscript page whose lines run to the right margin; at the margin the last marks shrink and curl,
+    and a dashed band marks the margin. A small seal sits beside it with its own field edge outlined."""
+    ink = ""
+    for k in range(5):
+        y = 122 + k * 34
+        ink += fake_marks(112, y, 7, 15, 200 + k, 2.6)
+        ink += strokes(f"M{258 + (k % 2) * 6} {y + 14} q7 -12 13 -2 q5 9 -3 13", 2.4)
+    page = obj(rrect(92, 96, 210, 212, 5), "", "paper", 5, over=f'<g>{ink.replace("#000", "#2b231c")}</g>')
+    band = acc(rrect(244, 108, 50, 188, 6), 2.4, "5 7")
+    seal = square_seal(372, 150, 130, [342, 99, 267], animal=False, depth=14, sz=30)
+    edge = acc(rrect(364, 142, 146, 146, 10), 2.4, "5 7", .7)
+    link = acc("M302 202 H352", 2.8) + acc("M342 192 l10 10 l-10 10", 2.8)
+    return page + band + seal + edge + link
+
+
 SCENES = {
+    "kummervold-2026": (s_kummervold, "Illustration: a manuscript page whose line ends curl and shrink inside a dashed right-margin band, linked by an arrow to a small square seal with its edge outlined."),
     "restoration-2026": (s_restoration, "Illustration: a clay sealing with one sign broken away, the gap outlined and a candidate sign shown in it."),
     "voynich-2026": (s_voynich, "Illustration: an Indus seal and a manuscript page resting level on the same beam."),
     "dominik-2026": (s_dominik, "Illustration: two bar seals; one pair of signs joins, the other pairing never occurs and is crossed out."),
@@ -679,10 +697,10 @@ def scene_svg(key, seed):
 def main():
     items = json.loads((SITE / "news.json").read_text())["items"]
     keys = [i["id"] for i in items]
-    missing = [k for k in keys if k not in SCENES]
-    assert not missing, missing
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     keys = [k for k in keys if not only or k in only]
+    missing = [k for k in keys if k not in SCENES]
+    assert not missing, missing
     shots = []
     with tempfile.TemporaryDirectory() as td:
         for k, key in enumerate(keys):

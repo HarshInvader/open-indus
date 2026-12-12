@@ -1,9 +1,9 @@
 # Open Indus paper library
 
-Generated from `library.json` (updated 2026-12-08) by `make_index.py`. Do not edit by hand.
+Generated from `library.json` (updated 2026-12-12) by `make_index.py`. Do not edit by hand.
 
-- **124 papers**: 30 core, 43 useful, 49 context.
-- Read in full: 64. Abstract only: 53.
+- **126 papers**: 30 core, 44 useful, 50 context.
+- Read in full: 66. Abstract only: 53.
 - Not verified (DOI or page not opened, or content from a search summary): 9.
 - Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`, `rahman-2026-ivc-matrilineal-mtdna`.
 
@@ -46,7 +46,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Decipherment of Substitution Ciphers with Neural Language Models](https://aclanthology.org/D18-1102/), Kambhatla, Mansouri Bigvand and Sarkar | 2018 | full | context | mismatch_study | A candidate for a stronger attack in the attacker-invariance test if the n-gram attacks disagree. |
 | [paragorth/Indus- strategy log (variant choice by site and by neighbour)](https://github.com/paragorth/Indus-), paragorth (GitHub) | 2025 | section | core | local_hands, carver_hands | The claim behind our local_hands audit. Our gate showed that open data has about 550 usable tokens, too few to test either direction at stated power. |
 
-## Language or not (8)
+## Language or not (9)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -58,6 +58,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [How Non-Linguistic Is the Indus Sign System? A Synthetic-Baseline Scorecard](https://arxiv.org/abs/2604.17828), Nair | 2026 | full | useful | language_vs_code | Agrees with our finding that each kind of object has its own vocabulary. Nothing new to run. Rerun the five-measure scorecard on M77 with near-copy families collapsed and separately for seals, tablets and pottery, adding |
 | [Reconstruction of Geometric and Structural Aspects of Undeciphered Messages by Information-theoretic Methods](https://arxiv.org/abs/2610.08861), Zenil and Uthamacumaran | 2026 | full | useful | language_vs_code, administration, signlist_robustness | Report both ranking (accuracy) and calibrated probability (bits) for every attack, since they can disagree sharply. Their rule that language and model selection must be held out matches our sealed held-out families. |
 | [Statistical analysis of the Indus script using n-grams](https://doi.org/10.1371/journal.pone.0009506), Yadav, Joglekar, Rao, Vahia, Mahadevan and Adhikari | 2009 | abstract | useful | bench_restoration, language_vs_code | The baseline n-gram model our restoration and mismatch work build on. |
+| [Combinatorial grammar without lexical conservation in the Voynich codex](https://doi.org/10.48550/arXiv.2612.17262), Kummervold PE | 2026 | full | useful | line_breaks, split_witness, language-question | A new kind of language test that needs no reading: do writers sacrifice word-distinguishing signs where space runs out, and can context recover them? The Indus analogue is repeated texts carved on fields of different siz |
 
 ## Readings and language family (8)
 
@@ -72,7 +73,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Copper Tablets from Mohenjo-daro and the Study of the Indus Script](https://tuhat.helsinki.fi/ws/portalfiles/portal/127257447/Parpola_A_2008._Copper_tablets_from_Mohenjo_daro._ECL_During_Caspers_Vol.pdf), Parpola A | 2008 | full | direct | copper_format | The obverse-to-reverse pairings give a ready list of about 7 sign = picture pairs. A new question would be whether those signs behave on seals the way the paired animals do. |
 | [A Dravidian solution to the Indus script problem](https://tuhat.helsinki.fi/ws/portalfiles/portal/127256525/Parpola_A_2010._A_Dravidian_solution_to_the_Indus_script_problem.pdf), Parpola A | 2010 | section | context | local_hands, carver_hands | The context-dependent tree form is the textbook case of a neighbour-set variant. Our exclusivity rule drops it. |
 
-## Neighbouring and other undeciphered scripts (21)
+## Neighbouring and other undeciphered scripts (22)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -97,6 +98,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Computational methods for undeciphered scripts](https://doi.org/10.30682/9791254774038), Corazza (unverified) | 2024 | abstract | context | signlist_robustness, administration, crib_attack | Fraction values solved by constraints are a model for using arithmetic structure as anchors in administrative texts. |
 | [Minoan Cryptanalysis: Computational Approaches to Deciphering Linear A and Assessing Its Connections with Language Families from the Mediterranean and the Black Sea Areas](https://doi.org/10.3390/info15020073), Nepal and Perono Cacciafoco (unverified) | 2024 | abstract | context | mismatch_study, crib_attack | A clear case for our wrong-language-null standard: every candidate language produced matches. Our boundary can say how many anchors a Luwian-distance model would need before such matches mean anything. |
 | [Learning the character inventories of undeciphered scripts using unsupervised deep clustering](https://aclanthology.org/2023.cawl-1.11/), Born, Monroe, Kelley and Sarkar | 2023 | abstract | context | signlist_robustness | A positive-control method if the Indus sign list question is reopened. |
+| [Evidence-grounded computational decipherment of undeciphered oracle bone characters with a training-free multi-evidence framework](https://doi.org/10.1038/s40494-026-03164-5), Wang H, Liu T | 2026 | full | context |  | Context. It shows cleanly that once circular channels are removed, context adds almost nothing and only the link to a known descendant script carries a reading. That matches our closed transfer route (atlas 10b.20-10b.22 |
 
 ## Corpora, sign lists and tools (8)
 

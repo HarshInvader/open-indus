@@ -542,6 +542,26 @@
  },
  "items": [
   {
+   "id": "kummervold-2026",
+   "section": "latest",
+   "date": "2026-12-10",
+   "kind": "Preprint",
+   "topic": "language-question",
+   "head": "Voynich scribes change word endings to fit the page, which a real text would not allow (Kummervold)",
+   "who": "Per E. Kummervold (National Library of Norway)",
+   "venue": "arXiv 2612.17262 (not peer reviewed)",
+   "url": "https://arxiv.org/abs/2612.17262v1",
+   "gist": "A locked-partition study finds Voynich scribes rewrite the signs that tell words apart wherever space runs short, and nearby words cannot restore them.",
+   "plain": "Does an undeciphered script carry language? Word statistics cannot settle it. This paper tests something writers of real text must do. When a line runs out of room, they may squeeze or decorate letters, but they keep the parts that tell one word from another, or the context makes them clear. Voynich scribes do not. At the right margin and on the top line, they swap word endings and letters so that different words become the same word. Neighbouring words do not help to recover them. In Latin and English recipes they do. The author reads this as rule-governed visual composition, not a hidden text.",
+   "tech": "Locked partition: 79 open pages, a hash-selected 22-page blind set run once, 125 pages (55.3%) unopened. 36 whole-stroke signs collapse to 11 classes keeping 91.9% of within-word bigram information (blind 88.1%; English recipes 72.4%). A 24-link planar graph covers 98.3% of recurring vocabulary on validation pages (blind 97.8%; scrambled 26.7%). Right-margin -m/-g finals rise 38.5-fold (0.6% to 23.5%), against 0.97-fold for suspension marks in 108,836 medieval Latin words. Context rescues masked endings by +21.6% (Latin) and +19.0% (English) but 0.3% in Voynich (0.0% on 569 blind trials). Single-author preprint; one main transcription; small blind set. Full text read.",
+   "borrow": "It is a language test that needs no reading: do writers give up word-distinguishing signs where space runs out? Our nearest tests, line_breaks (atlas 10b.10) and split_witness (10b.27), closed at the count gate: 25 eligible units against 200 needed. Space-driven picture/sign swaps on copper tablets are already established (10b.25). So it does not reopen a route now; we logged the variation in IDEAS for when photographed splits reach the minimum.",
+   "status": "noted",
+   "fig": "balance",
+   "library_id": "kummervold-2026-voynich-layout",
+   "verified": true,
+   "thumbnail_alt": "Illustration: a manuscript page whose line ends curl and shrink inside a dashed right-margin band, linked by an arrow to a small square seal with its edge outlined."
+  },
+  {
    "id": "raj-2026",
    "section": "latest",
    "date": "2026-11-27",

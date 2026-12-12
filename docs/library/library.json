@@ -1,6 +1,6 @@
 {
  "_about": "Open Indus paper library. Every number is from the paper as opened (read_depth says how far). verified = the DOI or landing page was opened. Built by the paperwatch library run; regenerate LIBRARY.md with docs/library/make_index.py.",
- "updated": "2026-12-08",
+ "updated": "2026-12-12",
  "entries": [
   {
    "id": "kesarwani-2026-dholavira-isotopes",
@@ -3409,6 +3409,60 @@
    "touches": [
     "mismatch_study"
    ],
+   "verified": true
+  },
+  {
+   "id": "kummervold-2026-voynich-layout",
+   "authors": "Kummervold PE",
+   "date": "2026-12-10",
+   "year": 2026,
+   "doi": "10.48550/arXiv.2612.17262",
+   "kind": "Preprint",
+   "venue": "arXiv 2612.17262 (not peer reviewed)",
+   "title": "Combinatorial grammar without lexical conservation in the Voynich codex",
+   "url": "https://arxiv.org/abs/2612.17262v1",
+   "topic": "language-question",
+   "relevance": "useful",
+   "read_depth": "full",
+   "question": "Does the Voynich manuscript conserve word distinctions the way communicative writing must, or do its scribes overwrite them to fit the page?",
+   "tried": "Test 'lexical conservation' directly: writers may vary ornamental allographs, but when layout competes with the signs that separate candidate words, a real text keeps those distinctions or lets context restore them.",
+   "method_data": "Locked single-codex partition: 79 open pages (52 discovery, 27 validation), code frozen and timestamped, a 22-page hash-selected blind set evaluated once, 125 pages (55.3%) left unopened. Whole-stroke transcription (36 sign types, 22,996 words), Jensen-Shannon neighbour clustering, a planar transition graph, position-blind word classifier projected onto 78 aligned scans. Controls: Middle English and Latin recipes, 108,836 words from 27 diplomatic medieval Latin manuscripts. Code and manifests in a reproduction bundle; transliterations and Beinecke scans are open.",
+   "key_results": "Merging 36 signs to 11 classes keeps 91.9% of within-word bigram information (88.1% on blind pages), against 72.4% (English recipes) and 78.9% (Latin). A 24-link planar graph covers 98.3% of recurring vocabulary on validation pages (97.8% blind) against 26.7% on scrambled controls; all five hands use it (92.7-95.6%), differing along one routing gradient (P = 2.22 x 10^-9). At wrapped right margins curled finals -m/-g rise 38.5-fold (0.6% to 23.5%; blind 12.1-fold), while Latin suspension marks show no margin surge (0.97-fold). Masked ambiguous endings are rescued by neighbouring words in Latin (+21.6% of errors) and English (+19.0%) but not in Voynich (0.3%; 0.0% on 569 blind trials). Page-top p/f plumes rise 23.2-fold and convert attested minimal pairs into one form.",
+   "limits": "Single-author preprint, not peer reviewed. Rests on one whole-stroke transcription (checked against a second 44-shape one). The blind set is small (22 pages, chosen once the open-set effects looked strong). 'No lexical conservation' is an inference from layout behaviour; it argues against an encoded text, but a cipher whose scribes tolerated loss is not strictly excluded.",
+   "ideas_for_us": "A new kind of language test that needs no reading: do writers sacrifice word-distinguishing signs where space runs out, and can context recover them? The Indus analogue is repeated texts carved on fields of different sizes, but our line-break and split routes closed at the count gate (atlas 10b.10, 10b.27: 25 eligible units against 200 needed), and space-driven substitution on copper tablets is already established (10b.25). Logged as IDEAS candidate; it does not reopen a route on current data.",
+   "added": "2026-12-12",
+   "in_news": true,
+   "source": "full text (arXiv PDF v1, read 2026-12-12)",
+   "touches": [
+    "line_breaks",
+    "split_witness",
+    "language-question"
+   ],
+   "verified": true
+  },
+  {
+   "id": "wang-liu-2026-obs-multi-evidence",
+   "authors": "Wang H, Liu T",
+   "date": "2026-12-11",
+   "year": 2026,
+   "doi": "10.1038/s40494-026-03164-5",
+   "kind": "Paper",
+   "venue": "npj Heritage Science",
+   "title": "Evidence-grounded computational decipherment of undeciphered oracle bone characters with a training-free multi-evidence framework",
+   "url": "https://doi.org/10.1038/s40494-026-03164-5",
+   "topic": "neighbour-scripts",
+   "relevance": "context",
+   "read_depth": "full",
+   "question": "Can undeciphered oracle bone characters be given ranked, evidence-cited readings without training a model, and which kinds of evidence actually help?",
+   "tried": "Retrieve visually similar deciphered characters with a frozen vision encoder, then fuse five more channels (radical structure, inscriptional context, diachronic evolution, Old Chinese phonology, a frozen language model) by swept linear interpolation, measuring each channel's contribution with leakage safeguards.",
+   "method_data": "HUST-OBC (77,064 images of 1,588 deciphered classes; 62,989 undeciphered glyph images), OBIMD for inscriptional context, EVOBC for later-script forms, Unicode Unihan for radicals and readings. Evaluated over 1,781 deciphered classes and 16,081 held-out glyphs; applied to fifteen undeciphered glyphs.",
+   "key_results": "Pooling a character's images lifts top-1 accuracy from 0.316 to 0.524. Non-circular inscriptional context adds little (0.050). Context and phonology become strong only when built from the reading itself (phonology 0.923). Radical and evolution evidence are redundant with the visual signal; the language model re-ranks no better than chance.",
+   "limits": "Works because the script has a known descendant (Chinese) and about 1,500 read characters to retrieve against. Outputs for the fifteen undeciphered glyphs are hypotheses for expert triage, not readings.",
+   "ideas_for_us": "Context. It shows cleanly that once circular channels are removed, context adds almost nothing and only the link to a known descendant script carries a reading. That matches our closed transfer route (atlas 10b.20-10b.22): Indus has no read descendant to retrieve against.",
+   "added": "2026-12-12",
+   "in_news": false,
+   "source": "full text (nature.com open-access PDF, CC BY-NC-ND 4.0, read 2026-12-12)",
+   "touches": [],
    "verified": true
   }
  ]
