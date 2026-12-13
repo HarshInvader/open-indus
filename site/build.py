@@ -121,8 +121,9 @@ def figure(key, plate_no, alt, cls=""):
     w, h, src = plate_img(key)
     m = PLATES[key]
     show = round(w / 2)                       # never shown wider than half its pixels
+    loading = 'fetchpriority="high"' if plate_no == 1 else 'loading="lazy"'
     return (f'<figure class="plate {cls}" style="--w:{show}px">'
-            f'<div class="plate-ground"><img src="{src}" width="{w}" height="{h}" alt="{E(alt)}" {'fetchpriority="high"' if plate_no == 1 else 'loading="lazy"'} decoding="async"></div>'
+            f'<div class="plate-ground"><img src="{src}" width="{w}" height="{h}" alt="{E(alt)}" {loading} decoding="async"></div>'
             f'<figcaption><span class="cat">Pl. {plate_no} · {E(m["site"])} · {E(m["mm"]).replace(" ", "&nbsp;")}</span>'
             f'<span>{E(m["what"])}. {E(m["src"])}.</span></figcaption></figure>')
 
