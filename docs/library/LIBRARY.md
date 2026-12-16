@@ -1,9 +1,9 @@
 # Open Indus paper library
 
-Generated from `library.json` (updated 2026-12-12) by `make_index.py`. Do not edit by hand.
+Generated from `library.json` (updated 2026-12-16) by `make_index.py`. Do not edit by hand.
 
-- **126 papers**: 30 core, 44 useful, 50 context.
-- Read in full: 66. Abstract only: 53.
+- **128 papers**: 30 core, 44 useful, 52 context.
+- Read in full: 66. Abstract only: 55.
 - Not verified (DOI or page not opened, or content from a search summary): 9.
 - Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`, `rahman-2026-ivc-matrilineal-mtdna`.
 
@@ -46,7 +46,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Decipherment of Substitution Ciphers with Neural Language Models](https://aclanthology.org/D18-1102/), Kambhatla, Mansouri Bigvand and Sarkar | 2018 | full | context | mismatch_study | A candidate for a stronger attack in the attacker-invariance test if the n-gram attacks disagree. |
 | [paragorth/Indus- strategy log (variant choice by site and by neighbour)](https://github.com/paragorth/Indus-), paragorth (GitHub) | 2025 | section | core | local_hands, carver_hands | The claim behind our local_hands audit. Our gate showed that open data has about 550 usable tokens, too few to test either direction at stated power. |
 
-## Language or not (9)
+## Language or not (10)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -59,6 +59,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Reconstruction of Geometric and Structural Aspects of Undeciphered Messages by Information-theoretic Methods](https://arxiv.org/abs/2610.08861), Zenil and Uthamacumaran | 2026 | full | useful | language_vs_code, administration, signlist_robustness | Report both ranking (accuracy) and calibrated probability (bits) for every attack, since they can disagree sharply. Their rule that language and model selection must be held out matches our sealed held-out families. |
 | [Statistical analysis of the Indus script using n-grams](https://doi.org/10.1371/journal.pone.0009506), Yadav, Joglekar, Rao, Vahia, Mahadevan and Adhikari | 2009 | abstract | useful | bench_restoration, language_vs_code | The baseline n-gram model our restoration and mismatch work build on. |
 | [Combinatorial grammar without lexical conservation in the Voynich codex](https://doi.org/10.48550/arXiv.2612.17262), Kummervold PE | 2026 | full | useful | line_breaks, split_witness, language-question | A new kind of language test that needs no reading: do writers sacrifice word-distinguishing signs where space runs out, and can context recover them? The Indus analogue is repeated texts carved on fields of different siz |
+| [From Meluhha to Mesopotamia: Linguistic Traces of Harappan Musical and Material Exchange](https://doi.org/10.1007/978-981-95-8538-0_7), Vyas S | 2026 | abstract | context | language_vs_code, foreign_corpus | No test to run as stated. If the full text lists the claimed loanwords, they could be scored like any other language claim on our equal-effort scorecard: does the same method find as many 'matches' for Dravidian, Munda o |
 
 ## Readings and language family (8)
 
@@ -157,7 +158,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Counter-intuitive influence of Himalayan river morphodynamics on Indus Civilisation urban settlements](https://doi.org/10.1038/s41467-017-01643-9), Singh A, Thomsen KJ, Sinha R, Buylaert JP, Carter A, Mark DF, Mason PJ, Densmore AL, et al. | 2017 | abstract | context | reg_findspot | Counterweight to the perennial-Sarasvati view. Site placement along relict channels is a findspot covariate. |
 | [Oxygen isotope in archaeological bioapatites from India: Implications to climate change and decline of Bronze Age Harappan civilization](https://doi.org/10.1038/srep26555), Sarkar A, Mukherjee AD, Bera MK, Das B, Juyal N, Morthekai P, Deshpande RD, Shinde VS, et al. | 2016 | abstract | context | reg_chrono | Use with caution; flag the early-date claim when ingesting chronology data. |
 
-## Meluhha, the Gulf and trade (12)
+## Meluhha, the Gulf and trade (13)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -173,6 +174,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Gypsum Alabaster Beads From the Stone-Working Workshop of Konar Sandal: A Multi-Analytical Characterization Study and Absolute Dating](https://doi.org/10.1111/arcm.70045), Koochakzaei A, Eskandari N | 2025 | abstract | context | elamite_bridge | Konar Sandal is a key site for the Jiroft culture and its inscribed finds. Dated workshop contexts help line up the Elamite-bridge chronology with Mature Harappan. |
 | [Origin of the Harappan Ernestites: geochemical insights into provenance and fabrication (with 2026 comment and reply)](https://doi.org/10.1038/s40494-025-02147-2), Mahala MK, Ray JS, Kanungo AK, et al.; comment Khaliq A; reply Mahala et al. | 2025 | full | context | site_signal | Bead-drill technology is a craft marker; Ernestite drills found at sites can be a site covariate (craft-production centre) when testing whether seal sign use differs at manufacturing sites. |
 | [A Persian Gulf seal on an Old Babylonian mercantile agreement (AS 16)](https://isac.uchicago.edu/publications/studies-honor-benno-landsberger-his-birthday), Hallo WW; Buchanan B | 1965 | section | core | anchor_crossread, unread_sealer_shortlist, anchor_sources_scope | The one known Gulf stamp on a dated cuneiform tablet is not an Indus anchor as published: it has no stated Indus signs, and the sealer is only inferred. Any anchor route needs new photographs or an unpublished archive. |
+| [Did the Dholavira Harappans Participate in Long-Distance Trade With Mesopotamia? A Look into the Circumstantial Evidence](https://doi.org/10.1007/978-981-95-8538-0_1), Prabhakar V | 2026 | abstract | context | reg_findspot, foreign_corpus | No new test. It agrees with how we already treat Dholavira (a likely maritime node, see chatterjee-2026-rann-dholavira) but adds no inscribed find or findspot to our layer. |
 
 ## People: ancient DNA and bodies (6)
 

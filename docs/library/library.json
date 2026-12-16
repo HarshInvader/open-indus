@@ -1,6 +1,6 @@
 {
  "_about": "Open Indus paper library. Every number is from the paper as opened (read_depth says how far). verified = the DOI or landing page was opened. Built by the paperwatch library run; regenerate LIBRARY.md with docs/library/make_index.py.",
- "updated": "2026-12-12",
+ "updated": "2026-12-16",
  "entries": [
   {
    "id": "kesarwani-2026-dholavira-isotopes",
@@ -3464,6 +3464,62 @@
    "source": "full text (nature.com open-access PDF, CC BY-NC-ND 4.0, read 2026-12-12)",
    "touches": [],
    "verified": true
+  },
+  {
+   "id": "prabhakar-2026-dholavira-mesopotamia-trade",
+   "title": "Did the Dholavira Harappans Participate in Long-Distance Trade With Mesopotamia? A Look into the Circumstantial Evidence",
+   "authors": "Prabhakar V",
+   "year": 2026,
+   "venue": "The Archaeology of Asia-Pacific Navigation (Ports and Maritime Trade of India), Springer, ch. 1",
+   "doi": "10.1007/978-981-95-8538-0_1",
+   "url": "https://doi.org/10.1007/978-981-95-8538-0_1",
+   "kind": "Paper",
+   "topic": "trade-meluhha",
+   "read_depth": "abstract",
+   "question": "Did Dholavira take part in the Harappan sea trade with Mesopotamia?",
+   "tried": "Review the circumstantial evidence from Dholavira against the wider record of Harappan contact with Mesopotamia, Oman and the Gulf.",
+   "method_data": "Review chapter: Mesopotamian finds of Harappan artefacts, cuneiform references from Early Dynastic and Ur III to Isin-Larsa, Harappan ceramics in Oman, and Dholavira's bead workshops, black-slipped jars and other trade items.",
+   "key_results": "Book chapter; the abstract states that Dholavira has bead workshops, black-slipped jars and other trade items that suggest external contacts, but that direct evidence for Dholavira's own part in the trade is lacking. Agate-carnelian beads, a main export, came mostly from Gujarat.",
+   "limits": "Abstract only (paywalled chapter). A review of circumstantial evidence; no new data.",
+   "ideas_for_us": "No new test. It agrees with how we already treat Dholavira (a likely maritime node, see chatterjee-2026-rann-dholavira) but adds no inscribed find or findspot to our layer.",
+   "touches": [
+    "reg_findspot",
+    "foreign_corpus"
+   ],
+   "relevance": "context",
+   "in_news": null,
+   "added": "2026-12-16",
+   "verified": true,
+   "date": "2026",
+   "source": "paperwatch 2026-12-16 (Crossref; abstract on link.springer.com chapter page)"
+  },
+  {
+   "id": "vyas-2026-meluhha-music-language",
+   "title": "From Meluhha to Mesopotamia: Linguistic Traces of Harappan Musical and Material Exchange",
+   "authors": "Vyas S",
+   "year": 2026,
+   "venue": "The Archaeology of Asia-Pacific Navigation (Ports and Maritime Trade of India), Springer, ch. 7",
+   "doi": "10.1007/978-981-95-8538-0_7",
+   "url": "https://doi.org/10.1007/978-981-95-8538-0_7",
+   "kind": "Paper",
+   "topic": "language-question",
+   "read_depth": "abstract",
+   "question": "Do Mesopotamian texts on music and performance show Harappan influence, and what language did Harappans in Mesopotamia speak?",
+   "tried": "Read musicological terms in Mesopotamian texts as traces of Harappan contact.",
+   "method_data": "Textual (musicological) data combined with archaeological, botanical, zoological and circumstantial evidence.",
+   "key_results": "Abstract only. The author argues for a strong Harappan cultural impact on Mesopotamian music and performance by the Early Dynastic period, and concludes that the Harappans who traded and settled in Mesopotamia spoke a form of Old Indo-Aryan, or that it was the lingua franca of the Harappan region.",
+   "limits": "Abstract only (paywalled chapter). A loanword-and-culture argument; the abstract gives no list of terms, no method for ruling out chance resemblances, and no test against Dravidian or other candidates. An Old Indo-Aryan language in the third millennium BCE conflicts with the usual dating of Indo-Aryan arrival.",
+   "ideas_for_us": "No test to run as stated. If the full text lists the claimed loanwords, they could be scored like any other language claim on our equal-effort scorecard: does the same method find as many 'matches' for Dravidian, Munda or a random lexicon?",
+   "touches": [
+    "language_vs_code",
+    "foreign_corpus"
+   ],
+   "relevance": "context",
+   "in_news": null,
+   "added": "2026-12-16",
+   "verified": true,
+   "date": "2026",
+   "source": "paperwatch 2026-12-16 (Crossref; abstract on link.springer.com chapter page)"
   }
  ]
 }
