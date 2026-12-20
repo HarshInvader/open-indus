@@ -1,22 +1,22 @@
 {
  "_about": "The News page (site/build.py news_page). Every fact here is from experiments/literature/RESULTS.md, experiments/research_sweep/RESULTS.md or experiments/bench2026/RESULTS.md, where the sources were read. 'borrow' is the idea we take from the paper; 'status' is where that idea stands in this project. Add new items at the top of 'items' with section 'latest'.",
  "landscape": {
-  "updated": "2026-11-19",
+  "updated": "2026-12-20",
   "method": "Counts are estimates from keyword matches in OpenAlex titles and abstracts (journal articles, reviews and book chapters; self-archived preprints left out because they include many unreviewed decipherment claims), for the 12 months to the update date. A paper can match more than one direction, and the headline removes people counted twice. Distinct authors and institutions are exact up to 400 papers per direction and extrapolated from the newest 400 above that. Each direction lists its exact query so anyone can check it.",
-  "headline": "Roughly 420 researchers published on the Indus civilisation, its script and its neighbours in the past year, across these 8 directions.",
+  "headline": "Roughly 510 researchers published on the Indus civilisation, its script and its neighbours in the past year, across these 8 directions.",
   "totals": {
-   "authors": 424,
-   "works_sum": 303,
-   "overlap_ratio": 0.573
+   "authors": 507,
+   "works_sum": 365,
+   "overlap_ratio": 0.563
   },
   "directions": [
    {
     "id": "sites",
     "name": "Excavation and site archaeology",
     "bet": "Dig and date the cities, towns and villages to learn how the civilisation lived, grew and ended.",
-    "works": 93,
-    "authors": 201,
-    "institutions": 101,
+    "works": 113,
+    "authors": 243,
+    "institutions": 107,
     "estimated": false,
     "trend": {
      "years": [
@@ -28,25 +28,25 @@
       2026
      ],
      "counts": [
+      43,
       40,
-      39,
       35,
-      59,
-      85,
-      83
+      57,
+      92,
+      111
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.212
+     "growth": 0.206
     },
     "query": {
      "search": "(Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus Valley Civilisation\") AND (excavation OR site OR settlement OR archaeological)",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(excavation+OR+site+OR+settlement+OR+archaeological),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(excavation+OR+site+OR+settlement+OR+archaeological),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -83,80 +83,12 @@
     "us": ""
    },
    {
-    "id": "climate",
-    "name": "Climate and rivers",
-    "bet": "Changing monsoons and shifting rivers shaped where Harappans lived and why the cities emptied.",
-    "works": 38,
-    "authors": 111,
-    "institutions": 52,
-    "estimated": false,
-    "trend": {
-     "years": [
-      2021,
-      2022,
-      2023,
-      2024,
-      2025,
-      2026
-     ],
-     "counts": [
-      20,
-      29,
-      17,
-      33,
-      40,
-      34
-     ],
-     "partial_last": true,
-     "word": "rising",
-     "growth": 0.164
-    },
-    "query": {
-     "search": "(Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus Valley Civilisation\") AND (climate OR monsoon OR river OR rivers OR drought OR palaeoclimate OR paleoclimate OR Holocene)",
-     "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
-     "window": [
-      "2025-11-20",
-      "2026-11-19"
-     ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(climate+OR+monsoon+OR+river+OR+rivers+OR+drought+OR+palaeoclimate+OR+paleoclimate+OR+Holocene),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
-    },
-    "groups": [
-     {
-      "name": "Cameron A. Petrie",
-      "inst": "University of Cambridge"
-     },
-     {
-      "name": "David A. Hodell",
-      "inst": "University of Cambridge"
-     },
-     {
-      "name": "Yama Dixit",
-      "inst": "IIT Delhi"
-     },
-     {
-      "name": "Vikrant Jain",
-      "inst": "IIT Gandhinagar"
-     },
-     {
-      "name": "Siddharth P. Prizomwala",
-      "inst": "Institute of Seismological Research"
-     }
-    ],
-    "now": "Some now argue that drying rivers, and not only a weaker monsoon, drove the late Harappan change. Lost channels of the Sutlej and Ghaggar are being remapped.",
-    "now_ids": [
-     "solanki-2025-river-drought",
-     "shekhar-2026-ghaggar-paleochannel",
-     "chatterjee-2026-rann-dholavira"
-    ],
-    "us": ""
-   },
-   {
     "id": "crafts",
     "name": "Crafts, materials and isotopes",
     "bet": "Beads, metal, pottery, bones and residues, measured in the lab, show how goods were made and how people ate and moved.",
-    "works": 38,
-    "authors": 108,
-    "institutions": 60,
+    "works": 53,
+    "authors": 142,
+    "institutions": 70,
     "estimated": false,
     "trend": {
      "years": [
@@ -171,22 +103,22 @@
       10,
       18,
       14,
-      26,
-      37,
-      35
+      24,
+      41,
+      52
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.348
+     "growth": 0.365
     },
     "query": {
      "search": "(Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus Valley Civilisation\") AND (bead OR beads OR isotope OR isotopic OR residue OR ceramic OR pottery OR metallurgy OR copper OR faunal OR archaeobotanical)",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(bead+OR+beads+OR+isotope+OR+isotopic+OR+residue+OR+ceramic+OR+pottery+OR+metallurgy+OR+copper+OR+faunal+OR+archaeobotanical),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(bead+OR+beads+OR+isotope+OR+isotopic+OR+residue+OR+ceramic+OR+pottery+OR+metallurgy+OR+copper+OR+faunal+OR+archaeobotanical),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -219,12 +151,12 @@
     "us": ""
    },
    {
-    "id": "trade",
-    "name": "Trade and Meluhha",
-    "bet": "Harappan goods and seals abroad, and Meluhha in Mesopotamian texts, map the long-distance links.",
-    "works": 43,
-    "authors": 99,
-    "institutions": 48,
+    "id": "climate",
+    "name": "Climate and rivers",
+    "bet": "Changing monsoons and shifting rivers shaped where Harappans lived and why the cities emptied.",
+    "works": 48,
+    "authors": 136,
+    "institutions": 59,
     "estimated": false,
     "trend": {
      "years": [
@@ -236,25 +168,93 @@
       2026
      ],
      "counts": [
-      18,
-      23,
-      22,
+      20,
       29,
-      44,
-      40
+      17,
+      32,
+      45,
+      46
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.224
+     "growth": 0.188
+    },
+    "query": {
+     "search": "(Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus Valley Civilisation\") AND (climate OR monsoon OR river OR rivers OR drought OR palaeoclimate OR paleoclimate OR Holocene)",
+     "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
+     "window": [
+      "2025-12-21",
+      "2026-12-20"
+     ],
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(climate+OR+monsoon+OR+river+OR+rivers+OR+drought+OR+palaeoclimate+OR+paleoclimate+OR+Holocene),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
+    },
+    "groups": [
+     {
+      "name": "Cameron A. Petrie",
+      "inst": "University of Cambridge"
+     },
+     {
+      "name": "David A. Hodell",
+      "inst": "University of Cambridge"
+     },
+     {
+      "name": "Yama Dixit",
+      "inst": "IIT Delhi"
+     },
+     {
+      "name": "Vikrant Jain",
+      "inst": "IIT Gandhinagar"
+     },
+     {
+      "name": "Siddharth P. Prizomwala",
+      "inst": "Institute of Seismological Research"
+     }
+    ],
+    "now": "Some now argue that drying rivers, and not only a weaker monsoon, drove the late Harappan change. Lost channels of the Sutlej and Ghaggar are being remapped.",
+    "now_ids": [
+     "solanki-2025-river-drought",
+     "shekhar-2026-ghaggar-paleochannel",
+     "chatterjee-2026-rann-dholavira"
+    ],
+    "us": ""
+   },
+   {
+    "id": "trade",
+    "name": "Trade and Meluhha",
+    "bet": "Harappan goods and seals abroad, and Meluhha in Mesopotamian texts, map the long-distance links.",
+    "works": 60,
+    "authors": 123,
+    "institutions": 58,
+    "estimated": false,
+    "trend": {
+     "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+     ],
+     "counts": [
+      19,
+      23,
+      22,
+      28,
+      46,
+      58
+     ],
+     "partial_last": true,
+     "word": "rising",
+     "growth": 0.217
     },
     "query": {
      "search": "Meluhha OR ((Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus Valley Civilisation\") AND (Mesopotamia OR Mesopotamian OR Gulf OR Oman OR Dilmun OR Magan OR trade OR exchange))",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:Meluhha+OR+((Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(Mesopotamia+OR+Mesopotamian+OR+Gulf+OR+Oman+OR+Dilmun+OR+Magan+OR+trade+OR+exchange)),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:Meluhha+OR+((Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+Valley+Civilisation\")+AND+(Mesopotamia+OR+Mesopotamian+OR+Gulf+OR+Oman+OR+Dilmun+OR+Magan+OR+trade+OR+exchange)),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -286,9 +286,9 @@
     "id": "adna",
     "name": "Ancient DNA",
     "bet": "Genomes from skeletons show who the Harappans were descended from and who descended from them.",
-    "works": 13,
-    "authors": 78,
-    "institutions": 51,
+    "works": 14,
+    "authors": 103,
+    "institutions": 70,
     "estimated": false,
     "trend": {
      "years": [
@@ -300,25 +300,25 @@
       2026
      ],
      "counts": [
-      12,
+      13,
       10,
       5,
       14,
-      9,
-      12
+      10,
+      14
      ],
      "partial_last": true,
      "word": "steady",
-     "growth": -0.024
+     "growth": -0.019
     },
     "query": {
      "search": "(\"ancient DNA\" OR \"ancient genomes\" OR \"ancient genome\" OR archaeogenetic OR archaeogenomic OR paleogenomic OR palaeogenomic) AND (\"South Asia\" OR India OR Pakistan OR Harappan OR Indus)",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(\"ancient+DNA\"+OR+\"ancient+genomes\"+OR+\"ancient+genome\"+OR+archaeogenetic+OR+archaeogenomic+OR+paleogenomic+OR+palaeogenomic)+AND+(\"South+Asia\"+OR+India+OR+Pakistan+OR+Harappan+OR+Indus),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(\"ancient+DNA\"+OR+\"ancient+genomes\"+OR+\"ancient+genome\"+OR+archaeogenetic+OR+archaeogenomic+OR+paleogenomic+OR+palaeogenomic)+AND+(\"South+Asia\"+OR+India+OR+Pakistan+OR+Harappan+OR+Indus),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -350,8 +350,8 @@
     "id": "undeciphered",
     "name": "Undeciphered scripts in general",
     "bet": "Methods tried on Linear A, Proto-Elamite, rongorongo and others carry over to the Indus script, and the reverse.",
-    "works": 43,
-    "authors": 75,
+    "works": 41,
+    "authors": 74,
     "institutions": 38,
     "estimated": false,
     "trend": {
@@ -364,25 +364,25 @@
       2026
      ],
      "counts": [
-      26,
-      23,
-      26,
-      29,
-      38,
-      31
+      32,
+      28,
+      27,
+      31,
+      47,
+      38
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.104
+     "growth": 0.091
     },
     "query": {
      "search": "\"undeciphered script\" OR \"undeciphered scripts\" OR \"undeciphered writing\" OR rongorongo OR \"Proto-Elamite\" OR \"Linear Elamite\" OR \"Cretan hieroglyphic\" OR \"Cypro-Minoan\" OR \"Voynich manuscript\" OR \"Indus script\" OR \"Linear A script\"",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:\"undeciphered+script\"+OR+\"undeciphered+scripts\"+OR+\"undeciphered+writing\"+OR+rongorongo+OR+\"Proto-Elamite\"+OR+\"Linear+Elamite\"+OR+\"Cretan+hieroglyphic\"+OR+\"Cypro-Minoan\"+OR+\"Voynich+manuscript\"+OR+\"Indus+script\"+OR+\"Linear+A+script\",type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:\"undeciphered+script\"+OR+\"undeciphered+scripts\"+OR+\"undeciphered+writing\"+OR+rongorongo+OR+\"Proto-Elamite\"+OR+\"Linear+Elamite\"+OR+\"Cretan+hieroglyphic\"+OR+\"Cypro-Minoan\"+OR+\"Voynich+manuscript\"+OR+\"Indus+script\"+OR+\"Linear+A+script\",type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -414,9 +414,9 @@
     "id": "language",
     "name": "The language question",
     "bet": "Which language family the Harappans spoke (Dravidian, Munda, a lost language or another) decides how any reading could work.",
-    "works": 19,
-    "authors": 47,
-    "institutions": 22,
+    "works": 21,
+    "authors": 58,
+    "institutions": 31,
     "estimated": false,
     "trend": {
      "years": [
@@ -428,25 +428,25 @@
       2026
      ],
      "counts": [
-      8,
+      9,
       4,
       11,
-      11,
+      10,
       16,
-      13
+      17
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.271
+     "growth": 0.23
     },
     "query": {
      "search": "(Harappan OR \"Indus Civilization\" OR \"Indus civilisation\" OR \"Indus Valley Civilization\" OR \"Indus script\") AND (Dravidian OR \"Proto-Dravidian\" OR Munda OR \"Indo-Aryan\" OR \"Indo-European\" OR \"language family\" OR linguistic)",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+script\")+AND+(Dravidian+OR+\"Proto-Dravidian\"+OR+Munda+OR+\"Indo-Aryan\"+OR+\"Indo-European\"+OR+\"language+family\"+OR+linguistic),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:(Harappan+OR+\"Indus+Civilization\"+OR+\"Indus+civilisation\"+OR+\"Indus+Valley+Civilization\"+OR+\"Indus+script\")+AND+(Dravidian+OR+\"Proto-Dravidian\"+OR+Munda+OR+\"Indo-Aryan\"+OR+\"Indo-European\"+OR+\"language+family\"+OR+linguistic),type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
@@ -478,9 +478,9 @@
     "id": "script",
     "name": "Indus script studies",
     "bet": "Work out what the signs are and how the inscriptions are built, from sign lists, structure and statistics.",
-    "works": 16,
+    "works": 15,
     "authors": 21,
-    "institutions": 12,
+    "institutions": 13,
     "estimated": false,
     "trend": {
      "years": [
@@ -492,25 +492,25 @@
       2026
      ],
      "counts": [
-      5,
+      6,
       3,
       10,
       8,
-      14,
-      12
+      15,
+      13
      ],
      "partial_last": true,
      "word": "rising",
-     "growth": 0.355
+     "growth": 0.325
     },
     "query": {
      "search": "\"Indus script\" OR \"Harappan script\" OR \"Indus inscriptions\" OR \"Indus signs\" OR \"Indus seals\" OR \"Harappan seals\"",
      "filter": "type:article|review|book-chapter,primary_location.source.type:journal|book series|ebook platform|conference",
      "window": [
-      "2025-11-20",
-      "2026-11-19"
+      "2025-12-21",
+      "2026-12-20"
      ],
-     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:\"Indus+script\"+OR+\"Harappan+script\"+OR+\"Indus+inscriptions\"+OR+\"Indus+signs\"+OR+\"Indus+seals\"+OR+\"Harappan+seals\",type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-11-20,to_publication_date:2026-11-19"
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search:\"Indus+script\"+OR+\"Harappan+script\"+OR+\"Indus+inscriptions\"+OR+\"Indus+signs\"+OR+\"Indus+seals\"+OR+\"Harappan+seals\",type:article|review|book-chapter,primary_location.source.type:journal|book+series|ebook+platform|conference,from_publication_date:2025-12-21,to_publication_date:2026-12-20"
     },
     "groups": [
      {
