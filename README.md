@@ -4,6 +4,8 @@
 
 **Status (2026-11-19): the script is not deciphered.** No sign has a tested sound or meaning, and the language is not identified. What we can defend is measured structure (sign order, the size of the sign inventory, positional sign classes), listed below. We also show, with planted-answer experiments, *why* no phonetic reading can currently be defended, and what evidence would change that.
 
+**Proposed readings:** [S. Kalyanaraman’s metalwork interpretations](docs/interpretations/kalyanaraman.md) collects 12 sign descriptions and five motifs with links to his public catalogue. These are unverified hypotheses.
+
 **Measurement paper:** *Measuring the Indus corpus before testing it: edition disagreement, near-copy leakage and detection limits* (preprint, 2026), [doi:10.5281/zenodo.24371567](https://doi.org/10.5281/zenodo.24371567). It reports how far the two editions disagree, how much random splits leak, and which questions the corpus is too small to answer. It makes no claim to read any sign.
 
 **Levels of evidence** (following how Proto-Elamite was partly read; L0 and L1 describe the form of the texts, not their meaning):
