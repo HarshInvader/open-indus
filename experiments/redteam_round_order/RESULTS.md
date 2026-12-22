@@ -81,6 +81,8 @@ The foreign anomaly itself also survives rare matching: KN +1.75, GR +1.32, POS 
 So the round texts mostly still prefer their real order, but by a small margin. This is why I correct #23's "shuffle percentile ~0.5" wording. Fold assignment matters for small texts: my q for 2911.1 is 0.0, while #23 had 1.0. That text has 2 signs and one rare sign.
 
 ## Are the 8 really round or cylinder seals? (documentary, local sources only)
+
+**Update, 22 December 2026.** The [S1 source audit](../s1_shape/RESULTS.md) supersedes the original three-of-eight coverage count below. The original sample and scores are unchanged.
 | ICIT | catalogue | shape evidence | reading |
 |---|---|---|---|
 | 114.1 | Chanhu-daro C-32 | ICIT type SEAL:C only; our Chanhu-daro report OCR is unreadable | — |

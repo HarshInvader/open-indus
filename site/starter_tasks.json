@@ -3,11 +3,11 @@
   "tasks": [
     {
       "id": "S1",
-      "title": "Confirm the shape of five 'round' seals",
+      "title": "Identify the Rakhigarhi cylinder and check two disputed inscriptions",
       "who": ["specialist", "anyone"],
-      "why": "The round-seal finding rests on 8 seals from the Indus region. Only 3 are confirmed round in a printed excavation report. The other 5 rest on one database's type code.",
-      "done_when": "For each of Chanhu-daro C-32, M-2039, M-1369, the Dholavira seal ICIT 4247.1 and the Rakhigarhi seal ICIT 5468.1: its shape, the source that shows it (book, page, plate or figure), and whether the published drawing matches our reading of the signs.",
-      "start": ["experiments/redteam_round_order/RESULTS.md", "experiments/redteam_round_format/RESULTS.md"]
+      "why": "Seven of eight objects have published evidence for a round shape. We still need a firm match for the cylinder and clearer readings of two round seals.",
+      "done_when": "Link ICIT 5468.1 to a measured drawing or excavation number. Check the lines on M-2039 and the sign count on Dholavira 50395 against clear images. Cite page and figure, and leave unreadable signs blank.",
+      "start": ["experiments/s1_shape/RESULTS.md", "experiments/s1_shape/objects.csv"]
     },
     {
       "id": "S2",

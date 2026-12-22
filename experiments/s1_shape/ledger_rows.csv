@@ -1,0 +1,2 @@
+id,claim,area,file,statistic,p_value,p_source,ci,n,distinct_text_unit,split,mode,family,family_size,replicated_independently,readme_claim,q_global,q_area,q_hier,q_all,note
+s1_shape,Order gap after excluding 2419.2 and 5468.1 together,s1_shape,experiments/s1_shape/RESULTS.md,+1.378 bits/sign,0.00066,matched upper tail with plus one,,6 texts,yes,10-fold,exploratory,s1_shape:joint,1,no,4,,,,,Retrospective sensitivity on the original eight. Individual scores known before joint exclusion.
