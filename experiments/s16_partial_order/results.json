@@ -1,0 +1,326 @@
+{
+  "ICIT": {
+    "8": {
+      "ids": [
+        "114.1",
+        "2419.2",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1",
+        "5468.1"
+      ],
+      "cutoff": -1.1912966902075708,
+      "pools": [
+        78,
+        111,
+        72,
+        98,
+        23,
+        48,
+        98,
+        12
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.048
+        },
+        {
+          "selected": 10,
+          "changed": 0.1001,
+          "detected": 0.197
+        },
+        {
+          "selected": 25,
+          "changed": 0.2495,
+          "detected": 0.6012
+        },
+        {
+          "selected": 50,
+          "changed": 0.49922,
+          "detected": 0.9858
+        },
+        {
+          "selected": 75,
+          "changed": 0.74775,
+          "detected": 0.9994
+        },
+        {
+          "selected": 100,
+          "changed": 0.99654,
+          "detected": 1.0
+        }
+      ]
+    },
+    "6": {
+      "ids": [
+        "114.1",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1"
+      ],
+      "cutoff": -1.2215657278430443,
+      "pools": [
+        78,
+        72,
+        98,
+        23,
+        48,
+        98
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.0448
+        },
+        {
+          "selected": 10,
+          "changed": 0.09689,
+          "detected": 0.2078
+        },
+        {
+          "selected": 25,
+          "changed": 0.24928,
+          "detected": 0.6278
+        },
+        {
+          "selected": 50,
+          "changed": 0.49827,
+          "detected": 0.984
+        },
+        {
+          "selected": 75,
+          "changed": 0.74618,
+          "detected": 0.9992
+        },
+        {
+          "selected": 100,
+          "changed": 0.9959,
+          "detected": 1.0
+        }
+      ]
+    }
+  },
+  "M77": {
+    "8": {
+      "ids": [
+        "114.1",
+        "2419.2",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1",
+        "5468.1"
+      ],
+      "cutoff": -1.1247779679567649,
+      "pools": [
+        68,
+        113,
+        70,
+        96,
+        20,
+        45,
+        96,
+        11
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.0462
+        },
+        {
+          "selected": 10,
+          "changed": 0.09921,
+          "detected": 0.1926
+        },
+        {
+          "selected": 25,
+          "changed": 0.24917,
+          "detected": 0.5804
+        },
+        {
+          "selected": 50,
+          "changed": 0.49786,
+          "detected": 0.9736
+        },
+        {
+          "selected": 75,
+          "changed": 0.7477,
+          "detected": 0.9984
+        },
+        {
+          "selected": 100,
+          "changed": 0.99607,
+          "detected": 1.0
+        }
+      ]
+    },
+    "6": {
+      "ids": [
+        "114.1",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1"
+      ],
+      "cutoff": -1.1623533528630186,
+      "pools": [
+        68,
+        70,
+        96,
+        20,
+        45,
+        96
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.052
+        },
+        {
+          "selected": 10,
+          "changed": 0.1,
+          "detected": 0.2148
+        },
+        {
+          "selected": 25,
+          "changed": 0.24963,
+          "detected": 0.6126
+        },
+        {
+          "selected": 50,
+          "changed": 0.49765,
+          "detected": 0.9794
+        },
+        {
+          "selected": 75,
+          "changed": 0.74603,
+          "detected": 0.9986
+        },
+        {
+          "selected": 100,
+          "changed": 0.9951,
+          "detected": 1.0
+        }
+      ]
+    }
+  },
+  "parpola": {
+    "8": {
+      "ids": [
+        "114.1",
+        "2419.2",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1",
+        "5468.1"
+      ],
+      "cutoff": -1.1172617798554734,
+      "pools": [
+        68,
+        113,
+        70,
+        96,
+        20,
+        45,
+        96,
+        11
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.0522
+        },
+        {
+          "selected": 10,
+          "changed": 0.09932,
+          "detected": 0.1934
+        },
+        {
+          "selected": 25,
+          "changed": 0.24761,
+          "detected": 0.5706
+        },
+        {
+          "selected": 50,
+          "changed": 0.49776,
+          "detected": 0.9724
+        },
+        {
+          "selected": 75,
+          "changed": 0.7463,
+          "detected": 0.9976
+        },
+        {
+          "selected": 100,
+          "changed": 0.99585,
+          "detected": 1.0
+        }
+      ]
+    },
+    "6": {
+      "ids": [
+        "114.1",
+        "2911.1",
+        "2912.1",
+        "2977.1",
+        "3668.1",
+        "4247.1"
+      ],
+      "cutoff": -1.1462876995958775,
+      "pools": [
+        68,
+        70,
+        96,
+        20,
+        45,
+        96
+      ],
+      "curve": [
+        {
+          "selected": 0,
+          "changed": 0.0,
+          "detected": 0.0456
+        },
+        {
+          "selected": 10,
+          "changed": 0.09822,
+          "detected": 0.1998
+        },
+        {
+          "selected": 25,
+          "changed": 0.25018,
+          "detected": 0.6108
+        },
+        {
+          "selected": 50,
+          "changed": 0.49904,
+          "detected": 0.977
+        },
+        {
+          "selected": 75,
+          "changed": 0.74663,
+          "detected": 0.9988
+        },
+        {
+          "selected": 100,
+          "changed": 0.9952,
+          "detected": 1.0
+        }
+      ]
+    }
+  }
+}

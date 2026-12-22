@@ -9,6 +9,13 @@ The lead (main Claude session) runs the project in cycles: read this file, pick 
 - Keep a test ledger: every confirmatory test is pre-registered in `docs/prereg/` (hypothesis, prediction, test, threshold) BEFORE it is run on held-out.
 - Max ~5 agents per cycle. Prefer cheap, high-information experiments.
 
+## Parallel priorities · 22 December 2026
+
+Keep both queues moving. A delay in acquiring a tablet need not delay corpus work.
+
+1. **Existing corpus.** [S16](../experiments/s16_partial_order/RESULTS.md) calibrated partial order disruption under three sign mappings. Next check the S7 register sample with special attention to depth digits leaking into dimensions, then S23 compound predictions where the candidate languages actually disagree. Do not count known six-fish frequencies as fresh validation.
+2. **External names.** [S2](../experiments/s2_place_names/RESULTS.md) added four line references, no named Indus sealers. Expand to title and multi-line contexts with source checks. In parallel seek independently readable impressions and S18 plate checks. [S21](../experiments/s21_name_power/RESULTS.md) requires at least 54 verified round residues and conditional power on the actual lengths. This is a different question from the 41-text name-matching threshold. A direct bilingual anchor can be assessed immediately.
+
 ## Fresh plan, 2026-11-20
 - **Context.** The owner reset the goal to decipherment by 2027, as defined in the README: at least 10 sound values with an outside anchor, held-out prediction and a red team. Standing principle: re-plan from scratch now and then, and compare against this section.
 - **How the plan was made.** Fable wrote it without reading the repo; the coordinator then reconciled it with our docs.
