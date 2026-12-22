@@ -17,3 +17,18 @@ As of 2026-12-08, the research queue runs on new evidence. Use the existing watc
 | CISI 3.1 pp. 423–441 or an equivalent HARP accession concordance becomes accessible | Resolve H90-1687/3103-1 and H90-1576/3011-17 by field number. Confirm inscription status before preparing any blind reading. [Concordance](../harappa_concordance/RESULTS.md) |
 | Accessible MFA Chanhu-daro catalogue photographs or sharper Mohenjo-daro images arrive | First run the accession recall or image resolution check. Reopen U5 only when its image and blind coverage requirements can be met. [MFA gate](../harappa_concordance/CHECK.md) · [U5 rule](../../docs/prereg/u5_photo_check.md) |
 | CDLI or Zenodo reports a changed artifact or release, or HARP or another publisher releases primary material | Verify the objects and compare the new coverage with the [expert gates](../../docs/EXPERT_GATES.md). Score only once a [frozen forward trigger and its prediction-specific minimum](../../docs/prereg/forward_predictions.md) are met. |
+
+## Weekly excavation reports
+
+Separate from the CDLI and Zenodo script, check new publications and new
+scans of old reports each Monday. Start with the [Dholavira baseline](reports/excavations-2026-12-22.md).
+Keep a dated `reports/excavations-YYYY-MM-DD.md` with source, query window,
+identifier/version, pages read, matches, unresolved candidates and access failures.
+Overlap the last successful check for each source by seven days. Start unvisited
+sources with at least 90 days. Publication year alone misses fresh scans.
+
+Check ASI reports and Indian Archaeology – A Review, state departments,
+Pakistan DoAM, HARP, Deccan College, journals, repositories and Internet Archive.
+Compare field number, object class, locus and dimensions before sign sequences.
+Separate newly accessible material, new objects and possible new sign forms.
+Respect the blind protocols above and keep scans out of the repository.

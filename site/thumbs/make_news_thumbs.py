@@ -649,7 +649,13 @@ def s_kummervold():
     return page + band + seal + edge + link
 
 
+def s_dholavira():
+    cuts = '<path d="M258 143 L315 200 258 257 201 200 Z M315 200 L395 145 V255 Z M258 143 V94 M258 143 L230 99 M258 143 L286 99 M258 257 V306 M258 257 L230 301 M258 257 L286 301" fill="none" stroke="black" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'
+    return obj(rrect(137, 62, 326, 276, 15), cuts, "steatite", 16)
+
+
 SCENES = {
+    "dholavira-25871": (s_dholavira, "Schematic of a diamond with six rays touching a triangle, shown in seal orientation."),
     "kummervold-2026": (s_kummervold, "Illustration: a manuscript page whose line ends curl and shrink inside a dashed right-margin band, linked by an arrow to a small square seal with its edge outlined."),
     "restoration-2026": (s_restoration, "Illustration: a clay sealing with one sign broken away, the gap outlined and a candidate sign shown in it."),
     "voynich-2026": (s_voynich, "Illustration: an Indus seal and a manuscript page resting level on the same beam."),

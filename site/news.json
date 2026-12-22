@@ -542,6 +542,24 @@
  },
  "items": [
   {
+   "id": "dholavira-25871",
+   "section": "latest",
+   "date": "2026-12-22",
+   "kind": "Field notes",
+   "topic": "corpus-data",
+   "head": "Four codes, five signs? A Dholavira seal in two catalogues",
+   "who": "Open Indus",
+   "venue": "Bisht’s excavation report, 2015",
+   "url": "https://archive.org/details/dholavirareportpreliminaryjan2015_860_K/page/n304",
+   "gist": "A seal said to be missing from the public record turns up under its excavation number. Its entry lists five signs but gives only four codes.",
+   "plain": "The photograph shows a diamond with six rays touching a triangle. How should we count them?",
+   "tech": "Two of 85 Dholavira records with simple code strings disagree with their sign counts. Only one contains W547.",
+   "borrow": "Check the excavation number and findspot before comparing signs. An independent impression could help settle where one sign ends and the next begins.",
+   "status": "waiting",
+   "article_file": "articles/dholavira-25871.html",
+   "thumbnail_alt": "Schematic of a diamond with six rays touching a triangle, shown in seal orientation."
+  },
+  {
    "id": "kummervold-2026",
    "section": "latest",
    "date": "2026-12-10",
