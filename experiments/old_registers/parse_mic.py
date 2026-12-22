@@ -43,6 +43,10 @@ for leaf in range(55, 59):
                 lev = ""
             mf = FIELD.search(row)
             fld = f"{mf.group(1)} {num(mf.group(2))}" if mf else ""
+            # Marshall II p. 404, no. 309. OCR joins the depth's 4 to the size.
+            # Keep the raw row and restrict this plate check to the verified object.
+            if leaf == 57 and sr == "309" and fld == "HR 4393":
+                dims = [0.9]
             rows_out.append(dict(source="Marshall1931_MIC", serial=sr, leaf=leaf, half=half, row_raw=row,
                                  l_in=dims[0] if dims else None, w_in=dims[1] if len(dims) > 1 else None,
                                  level_ft=lev, field_no=fld))

@@ -86,7 +86,7 @@ So the round texts mostly still prefer their real order, but by a small margin. 
 | 114.1 | Chanhu-daro C-32 | ICIT type SEAL:C only; our Chanhu-daro report OCR is unreadable | — |
 | 2419.2 | M-2039 | ICIT SEAL:C, 19.1x19.1 mm, two sides; side 2 starts broken | fragment |
 | 2911.1 | M-415 | Mackay: "round seal with perforated boss" | M77 2500 agrees |
-| 2912.1 | M-416 | Marshall: one dimension only (0.94 in, i.e. a diameter) | M77 1309 agrees |
+| 2912.1 | M-416 | Marshall II pp. 375, 404, HR 4393, type H, 0.9 in ([correction](../m416_review/README.md)) | M77 1309, four positions covered by the bridge, fifth unmapped |
 | 2977.1 | M-500 | Mackay: "round, thin, no boss, inscribed on both sides" | M77 2604: line order differs |
 | 3668.1 | M-1369 | ICIT SEAL:C only; CISI 2 register row gives no shape | M77 1478 agrees; end broken |
 | 4247.1 | Dholavira | ICIT SEAL:C only | start broken |
