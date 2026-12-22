@@ -1445,7 +1445,7 @@ def smart(page):
 
 PAGES = (("index.html", "Overview"), ("findings.html", "Findings"), ("approach.html", "Approach"), ("news.html", "News"), ("field.html", "About the field"), ("library.html", "Library"),
          ("signs/index.html", "Signs"), ("updates.html", "Updates"), ("scorecard.html", "Scorecard"),
-         ("tracker.html", "Tracker"), ("contribute.html", "Contribute"), ("resources.html", "Resources"))
+         ("tracker.html", "Team tracker"), ("contribute.html", "Roadmap"), ("resources.html", "Resources"))
 ARROW = ('<svg class="ext-ic" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false" fill="none" '
          'stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/></svg>')
 _NI = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{d}</svg>'
@@ -1470,7 +1470,7 @@ NAV_GROUPS = (
                   ("library.html", "Library", "Every paper we have read, analysed", "files"),
                   ("signs/index.html", "Sign catalogue", "Every sign, and what is known about it", "signs"),
                   ("scorecard.html", "Scorecard", "Every claim, rated on one scale", "find"),
-                  ("tracker.html", "Tracker", "Progress and the live task board", "tracker"))),
+                  ("tracker.html", "Team tracker", "Project milestones and the team’s task board", "tracker"))),
     ("Resources", (("REPO/tree/main/datasets", "Open data", "Every Indus dataset in one place", "data"),
                    ("resources.html", "Typeface and logo", "Free to download", "font"),
                    ("resources.html#files", "Research files", "Notes, plans and results", "files"),
@@ -1493,7 +1493,7 @@ def nav_items(current):
         out.append(f'<li class="dd{" here" if here else ""}"><button type="button" aria-expanded="false" aria-controls="dd{gi}">{label}{CARET}</button>'
                    f'<div class="ddm" id="dd{gi}">{"".join(links)}</div></li>')
     cur = ' aria-current="page"' if current == "contribute.html" else ""
-    out.append(f'<li class="nav-cta"><a href="contribute.html"{cur}>Contribute</a></li>')
+    out.append(f'<li class="nav-cta"><a href="contribute.html"{cur}>Roadmap</a></li>')
     return "".join(out)
 
 
@@ -1690,7 +1690,7 @@ def main():
                         "scorecard.html", dict(common, **scorecard())))
     built.append(render("tracker", f"Tracker · {NAME} · Decipher the Indus script by 2027", "How far the project is from its goal of deciphering the Indus script by 2027, and the live task board of the agent team.",
                         "tracker.html", dict(common, GOAL=goal(), DATA=json.dumps(b).replace("</", "<\\/"), SNAP=E(b.get("snapshot", "")))))
-    built.append(render("contribute", f"Contribute · {NAME} · Help decipher the Indus script",
+    built.append(render("contribute", f"Roadmap · {NAME} · Help decipher the Indus script",
                         "Explore the Open Indus roadmap and choose a task in data, analysis or validation.",
                         "contribute.html", dict(common,
                             ROADMAP=roadmap(starters, b), ASKS=asks(),
