@@ -1355,6 +1355,36 @@ def starter_list(tasks, group=None, limit=None):
     return "".join(out)
 
 
+def roadmap(starters, board):
+    """One ordered index for contributor tasks and unfinished board work."""
+    groups = json.loads((SITE / "roadmap.json").read_text())
+    todo = {t["id"]: t for t in starters}
+    team = {str(t["id"]): t for t in board["tasks"] if t["state"] != "done"}
+    out = []
+    for i, (section, items) in enumerate(groups.items(), 1):
+        anchor = "roadmap-" + section.lower()
+        out.append(f'<section class="block wrap broad roadmap" aria-labelledby="{anchor}">'
+                   f'<p class="rail"><span>0{i}</span>Roadmap</p><div class="content">'
+                   f'<h2 id="{anchor}">{E(section)}</h2><ol class="routes-list">')
+        for title, description, path, ids in items:
+            url = path if path.endswith(".html") else blob(path)
+            if not path.endswith(".html") and not (SITE.parent / path).is_file():
+                raise ValueError(path)
+            out.append(f'<li><h3>{E(title)}</h3><p>{E(description)} '
+                       f'<a href="{E(url)}" aria-label="See work on {E(title)}">See work →</a></p>')
+            tasks = [todo.pop(k) for k in ids if k.startswith("S")]
+            if tasks:
+                out.append(starter_list(tasks))
+            subset = [team.pop(k) for k in ids if k in team]
+            if subset:
+                out.append(board_open({"tasks": subset}))
+            out.append("</li>")
+        out.append("</ol></div></section>")
+    if todo or team:
+        raise ValueError(f"Assign roadmap topics to {list(todo)} {list(team)}")
+    return "".join(out)
+
+
 def board_open(b):
     ms = {"M1": "Names on seals found abroad", "M2": "Test the 2026 published readings", "M3": "South Indian graffiti beside early Tamil",
           "M4": "Sign meaning classes", "M5": "Research sweep", "M6": "Red team"}
@@ -1644,11 +1674,9 @@ def main():
     built.append(render("tracker", f"Tracker · {NAME} · Decipher the Indus script by 2027", "How far the project is from its goal of deciphering the Indus script by 2027, and the live task board of the agent team.",
                         "tracker.html", dict(common, GOAL=goal(), DATA=json.dumps(b).replace("</", "<\\/"), SNAP=E(b.get("snapshot", "")))))
     built.append(render("contribute", f"Contribute · {NAME} · Help decipher the Indus script",
-                        "Help decipher the Indus script by 2027. Point a strong AI agent at an open task, share data or photographs, check readings, or break one of our results.",
+                        "Explore the Open Indus roadmap and choose a task in data, analysis or validation.",
                         "contribute.html", dict(common,
-                            ST_CODE=starter_list(starters, "code") , ST_STATS=starter_list([t for t in starters if "stats" in t["who"] and "code" not in t["who"]]),
-                            ST_SPEC=starter_list(starters, "specialist"), ST_ANY=starter_list([t for t in starters if t["who"] == ["anyone"]]),
-                            BOARD_OPEN=board_open(b), ASKS=asks(),
+                            ROADMAP=roadmap(starters, b), ASKS=asks(),
                             FIG_C=figure("EH_286", 6, "Very small square seal carrying three large signs, one of them the jar"))))
     built.append(render("news", f"News · {NAME} · New research on the Indus script",
                         "The latest and the landmark research on the Indus script, each summarised in a sentence, in plain words and in technical detail, with the idea we borrow from it.",

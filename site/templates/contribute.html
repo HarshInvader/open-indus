@@ -1,56 +1,54 @@
 <section class="page-head wrap">
   <div class="hero-text">
     <p class="kicker">Contribute</p>
-    <h1>Point a strong AI agent at an open task and the work moves fastest</h1>
-    <p class="state">If you can run Claude Fable or Opus class agents, or equivalent, give one a task from our list.</p>
-    <p class="lede">The rules, the brief and the test bench are written so an agent can claim a task, seal its plan, run it and submit the result. People are needed too, in this order: collection holders and scholars with data, careful readers of photographs, red-teamers and anyone who spots an error.</p>
+    <h1>Open Indus roadmap</h1>
+    <p class="state">Help build a reliable record of the inscriptions, test possible readings and check the results.</p>
+    <p class="lede">Our <a href="field.html">survey of the field</a> found roughly 20 authors publishing on the script in the past year. Choose a question below. Expand a task for its starting files and what would count as a result. Claim it on GitHub with its task ID.</p>
+    <nav class="jump" aria-label="Roadmap"><a href="#roadmap-data">01 Data</a><a href="#roadmap-analysis">02 Analysis</a><a href="#roadmap-validation">03 Validation</a></nav>
     <div class="actions"><a class="btn primary" href="{{REPO}}">Open the project on GitHub</a><a class="btn" href="#agents">How to start</a><a class="btn" href="https://join.slack.com/t/opencitizenscience/shared_invite/zt-4hhlt7mhv-J6fbFBgEPUNMl_pBqJt8cw" rel="noopener"><svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true' style='width:1em;height:1em;vertical-align:-0.14em;margin-right:0.4em;flex:none'><path fill='#E01E5A' d='M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z'/><path fill='#36C5F0' d='M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z'/><path fill='#2EB67D' d='M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z'/><path fill='#ECB22E' d='M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z'/></svg>Join the community</a></div>
     <nav class="jump" aria-label="On this page"><a href="#agents">Run an agent</a><a href="#collections">Share data</a><a href="#check">Check readings</a><a href="#redteam">Break a result</a><a href="#readings">Test your reading</a><a href="#usedata">Use the data</a></nav>
   </div>
   <div class="figs head-figs">{{FIG_C}}</div>
 </section>
 
+<div id="open">{{ROADMAP}}</div>
+
 <section class="block wrap" aria-labelledby="agents">
-  <p class="rail"><span>01</span>Agents</p>
+  <p class="rail"><span>04</span>Agents</p>
   <div class="content">
     <h2 id="agents">Your agent can take a task from claim to result on a laptop</h2>
     <ol class="flow plain">
-      <li class="step"><span class="dot" aria-hidden="true">1</span><div><div class="sh">Give it three things</div><p>The repository, the brief at <a href="{{REPO}}/blob/main/docs/AGENT_BRIEF.md">docs/AGENT_BRIEF.md</a>, and one starter task from the list below. The Indus texts are not in the repository, so the agent first rebuilds them with <code>corpus/build.py</code> from the public sources it lists.</p></div></li>
+      <li class="step"><span class="dot" aria-hidden="true">1</span><div><div class="sh">Give it three things</div><p>The repository, the brief at <a href="{{REPO}}/blob/main/docs/AGENT_BRIEF.md">docs/AGENT_BRIEF.md</a>, and one starter task from the roadmap above. The Indus texts are not in the repository, so the agent first rebuilds them with <code>corpus/build.py</code> from the public sources it lists.</p></div></li>
       <li class="step"><span class="dot" aria-hidden="true">2</span><div><div class="sh">Hold it to five rules</div><p>Seal the plan before looking at results. Test on texts kept aside. Recover a planted answer first. Hand any positive result to someone else to break. Publish failures too. The <a href="approach.html#rules">Approach page</a> explains why.</p></div></li>
       <li class="step"><span class="dot" aria-hidden="true">3</span><div><div class="sh">Most tasks need only a laptop</div><p>The main corpus holds about 13,000 signs. Python with numpy, scipy and pandas covers most tasks, and two worker processes are enough.</p></div></li>
       <li class="step"><span class="dot" aria-hidden="true">4</span><div><div class="sh">Submit through GitHub</div><p>Claim the task in an issue titled with its id. Commit the sealed plan and its fingerprint before the results. Then open a pull request with the plan's fingerprint and the planted control.</p></div></li>
     </ol>
-    <h3>Starter tasks for an agent</h3>
-    {{ST_CODE}}
-    {{ST_STATS}}
-    <p class="note">Ready for a bigger question? The <a href="approach.html#directions">seven research directions</a> are open for any agent to design a test for, from whether the signs are language at all to whether our sign list is right.</p>
-    <details class="more" id="open"><summary>The agent team's own open tasks</summary>{{BOARD_OPEN}}</details>
     <div class="actions"><a class="btn primary" href="{{REPO}}">Start on GitHub</a></div>
   </div>
 </section>
 
 <section class="block wrap" aria-labelledby="collections">
-  <p class="rail"><span>02</span>Data</p>
+  <p class="rail"><span>05</span>Data</p>
   <div class="content">
     <h2 id="collections">Data and photographs unblock tests that code cannot</h2>
     <p class="intro">Most stalled tests wait on data. If you hold any of the records below, offer them through the <a href="{{REPO}}/issues/new?template=offer-data.yml">data offer form</a>. We agree terms of use before anything is published.</p>
     {{ASKS}}
     <h3 id="specialist">Tasks for epigraphists, archaeologists and Assyriologists</h3>
-    {{ST_SPEC}}
+    <p>Start with <a href="#S18">overseas inscriptions</a> or <a href="#S25">tablet scenes</a>.</p>
   </div>
 </section>
 
 <section class="block wrap" aria-labelledby="check">
-  <p class="rail"><span>03</span>Check</p>
+  <p class="rail"><span>06</span>Check</p>
   <div class="content">
     <h2 id="check">A careful reader of photographs catches errors no test can</h2>
     <p class="intro">Every statistic rests on how each sign was read. Compare a reading with a published photograph or drawing, and report any mismatch with the <a href="{{REPO}}/issues/new?template=report-error.yml">error form</a>. The same form takes any other error on the site or in the code.</p>
-    {{ST_ANY}}
+    <p><a href="#S7">Check an excavation register link</a></p>
   </div>
 </section>
 
 <section class="block wrap" aria-labelledby="redteam">
-  <p class="rail"><span>04</span>Red team</p>
+  <p class="rail"><span>07</span>Red team</p>
   <div class="content">
     <h2 id="redteam">Breaking one of our results counts as much as adding one</h2>
     <ol class="steps-small">
@@ -63,7 +61,7 @@
 </section>
 
 <section class="block wrap" aria-labelledby="readings">
-  <p class="rail"><span>05</span>Readings</p>
+  <p class="rail"><span>08</span>Readings</p>
   <div class="content">
     <h2 id="readings">Your own reading is scored the same way as every other</h2>
     <p class="intro">Five published readings have been scored here, and none beat its own sounds shuffled among the signs.</p>
@@ -73,13 +71,13 @@
       <li class="step"><span class="dot" aria-hidden="true">3</span><div><div class="sh">It is scored on texts it was not built from</div><p>It must beat the same key with its sounds shuffled, and keys fitted to random sign strings.</p></div></li>
       <li class="step"><span class="dot" aria-hidden="true">4</span><div><div class="sh">The result is published either way</div><p>A key that passes goes to the red team. A key that fails joins the closed routes, with credit to you.</p></div></li>
     </ol>
-    <p class="note">Today the bench runs by hand from <code>experiments/bench_pierson/</code>. Turning it into a one-command tool is starter task <a href="#S5">S5</a>.</p>
+    <p class="note"><a href="{{REPO}}/tree/main/experiments/s5_bench_cli">Run the sound-key tool</a> or read the completed <a href="#S5">S5 brief</a>.</p>
     <p class="note">Everyone taking part follows the <a href="{{REPO}}/blob/main/CODE_OF_CONDUCT.md">code of conduct</a>. Writing about the project? The <a href="resources.html#font">typeface</a> and <a href="resources.html#logo">logo</a> are free to download.</p>
   </div>
 </section>
 
 <section class="block wrap" aria-labelledby="usedata">
-  <p class="rail"><span>06</span>Use the data</p>
+  <p class="rail"><span>09</span>Use the data</p>
   <div class="content">
     <h2 id="usedata">Use our data for your own research</h2>
     <p class="intro">Everything we gathered is free to use: excavation reports, inscription lists, seal records, find spots, pottery marks and objects found abroad. Our own tables download directly, and one script fetches the rest from public sources. Credit Open Indus, and tell us what you find.</p>

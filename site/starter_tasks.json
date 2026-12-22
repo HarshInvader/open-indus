@@ -36,7 +36,7 @@
       "done": 2
     },
     {
-      "id": "S5",
+      "id": "S5", "done": 9,
       "title": "Turn the sound-key bench into a one-command tool",
       "who": ["code"],
       "why": "Anyone with a proposed reading should be able to test it the same way. Today the bench lives inside one experiment folder.",
@@ -44,7 +44,7 @@
       "start": ["experiments/bench_pierson/", "experiments/language/a1_key_null.py"]
     },
     {
-      "id": "S6",
+      "id": "S6", "done": 5,
       "title": "Pin down the round-seal q-value",
       "who": ["code", "stats"],
       "why": "The corrected q-value for the round-seal finding moves between 0.02 and 0.09 with Python's hash seed, because some scripts loop over sets.",
@@ -57,7 +57,7 @@
       "who": ["anyone"],
       "why": "1,524 texts were linked to their entries in the printed excavation registers by automatic matching. The depth and findspot tests depend on those links.",
       "done_when": "50 randomly drawn links checked against the scanned registers (public domain, on archive.org), each marked right, wrong or unsure, with page numbers.",
-      "start": ["experiments/old_registers/RESULTS.md", "experiments/old_registers/registers.csv"]
+      "start": ["experiments/register_review/RESULTS.md", "experiments/old_registers/RESULTS.md", "experiments/old_registers/registers.csv"]
     },
     {
       "id": "S8",

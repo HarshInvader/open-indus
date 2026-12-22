@@ -1,0 +1,27 @@
+{
+  "Data": [
+    ["Collect and share reliable data", "Bring excavation reports, sign lists and object records together. Seek permission to share material from paid catalogues.", "datasets/README.md", []],
+    ["Clean up and verify records", "We found nine incorrect catalogue links. Check the remaining candidates against printed field numbers, even when the signs agree.", "experiments/register_review/RESULTS.md", ["S7"]],
+    ["Work with museums and institutes", "Two Harappa tokens still need catalogue numbers. Museum records or the Harappa register could settle both.", "experiments/harappa_concordance/RESULTS.md", ["S1"]],
+    ["Help archaeologists document new finds", "Match field notes and photographs to published objects so excavation teams can identify inscriptions missing from the corpus.", "experiments/material_watch/README.md", ["S9"]]
+  ],
+  "Analysis": [
+    ["Patterns", "Does the fish with a small stroke still prefer the end of an inscription at new sites?", "signs/M60.html", ["S15","S3"]],
+    ["Numbers", "Check whether strokes beside a cup count goods or form a fixed expression. Look for objects with recorded weights.", "experiments/m328_measure/RESULTS.md", ["S20","S24"]],
+    ["Visual", "Describe tablet scenes before reading the signs. Does a pictured vessel predict a cup sign?", "docs/prereg/forward_predictions.md", ["S25"]],
+    ["Geographical", "Compare seal inscriptions from Indus cities and Gulf ports. Check overseas finds against the original drawings.", "docs/EXPERT_GATES.md", ["S18","S19"]],
+    ["Historical", "Trace the jar sign back to early pottery marks and check when potters or owners added them.", "experiments/potters_marks/RESULTS.md", []],
+    ["Contextual", "Do round seals follow different rules from square seals of the same size and origin?", "findings.html", ["S16","S8"]],
+    ["Linguistic", "Test whether six strokes followed by a fish could refer to stars, a quantity or a name. The Old Tamil comparison needs independent evidence.", "docs/prereg/six_fish_competing_predictions.md", ["S23","S22","S4"]],
+    ["Comparative", "Hide known readings in Linear B and measure how many clues it takes to recover them.", "experiments/lb_shape_ladder/RESULTS.md", ["51"]],
+    ["External evidence", "Look for a seal impression beside a cuneiform record that names the person who used it.", "experiments/anchor_sources_scope/SCOPE.md", ["S2","S21","4"]],
+    ["AI modelling", "Predict missing signs after separating near-copies. Compare each model with a simple three-sign predictor.", "news-restoration-2026.html", []]
+  ],
+  "Validation": [
+    ["Replicate published research", "In the IIT Hyderabad benchmark, 36% of test texts had a near-copy in training. After cleanup, the neural model did no better than the simpler baseline.", "news-restoration-2026.html", ["47"]],
+    ["Check proposed readings", "In Raj’s 2026 study, shuffling the proposed picture meanings barely changed the Tamil score. Try the same check on other claims.", "news-raj-2026.html", ["S5","S14"]],
+    ["Benchmark on known scripts", "Test whether a scoring method can distinguish the real Linear B reading from convincing wrong answers.", "experiments/lb_certify/RESULTS.md", []],
+    ["Test predictions on unseen inscriptions", "Record predictions before new finds arrive, then score every eligible result, including failures.", "docs/prereg/forward_predictions.md", ["S17"]],
+    ["Invite independent review", "Have specialists and AI agents reproduce the calculations, inspect the evidence and flag errors before publication.", "docs/AGENT_BRIEF.md", ["S6","S13","48","49"]]
+  ]
+}

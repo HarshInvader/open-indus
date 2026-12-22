@@ -1219,3 +1219,25 @@ html:not(.js) .z-plain { display: block; }
 }
 @media (forced-colors: active) { .rx-b, .rx-chip i, .rx-sw, .rx-dot { forced-color-adjust: none; background: CanvasText; } }
 .rx figcaption { display: block; margin-top: 14px; font-size: 14px; line-height: 1.5; }
+
+/* Roadmap and contribution briefs */
+.road-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,44px); padding:0; margin:28px 0 0; list-style:none; }
+.road-index li { padding-top:16px; border-top:1px solid var(--line-strong); }
+.road-index a { font-size:21px; font-weight:600; }
+.road-index p, .routes-list > li > p { color:var(--muted); font-size:17px; line-height:1.5; margin:8px 0 14px; }
+.routes-list { list-style:none; counter-reset:topic; margin:0; padding:0; }
+.routes-list > li { counter-increment:topic; position:relative; border-top:1px solid var(--line-strong); padding:24px 0 20px 52px; }
+.routes-list > li::before { content:counter(topic,decimal-leading-zero); position:absolute; left:0; top:28px; font:15px/1.5 ui-monospace,monospace; color:var(--muted); }
+.routes-list h3 { margin:0; font-size:23px; }
+.routes-list > li > p a { white-space:nowrap; font-size:15px; }
+.routes-list .starters + .starters { margin-top:0; }
+.routes-list .starter:target { background:var(--surface); }
+.routes-list .starter summary .tag { grid-column:2; grid-row:2; justify-self:start; }
+.routes-list .starter summary::after { grid-row:1; grid-column:-2; }
+#open, .roadmap h2, .routes-list .starter { scroll-margin-top:100px; }
+@media(max-width:720px) {
+  .road-index { grid-template-columns:1fr; gap:10px; }
+  .routes-list > li { padding-left:0; }
+  .routes-list h3 { padding-left:38px; font-size:21px; }
+  .routes-list .starter .sw { display:none; }
+}
