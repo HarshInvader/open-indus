@@ -1,0 +1,9 @@
+# S1 · documented circular objects only · 2026-12-22
+
+Retrospective sensitivity check. All eight individual scores, the original group result and single omissions are known. No new held-out data or claim of independent confirmation. Freeze this joint exclusion before computing the subset statistic.
+
+Rival A predicts that the doubtful two-sign extract from M-2039 and the possible Rakhigarhi cylinder account for the previously reported gap. Rival B predicts a residual gap even among circular objects with an excavation identification. Omit ICIT 2419.2 and 5468.1 together. Keep the remaining six original texts including damaged ones unchanged. The membership rule concerns shape, not agreement on transcription.
+
+Use the earlier redteam_round_order KN model, folds and N1 matching on length and rare load. Use all distinct alternatives through length five, otherwise up to 200 nonidentity shuffles with repeated draws allowed. Cost in bits per sign relative to the same signs shuffled measures predictability of neighbours while holding inventory fixed. It cannot identify a language. Require the original eight IDs, 1769 reference seals and the original eight-object excess within 0.10 bits per sign. Use seed 25 for CV and shuffles, 416 for matched draws.
+
+Before scoring the subset, draw 50,000 matched reference means with replacement. In 5000 fresh matched groups compare intact order and a random alternative order per seal against the reference 95th percentile. Stop unless false positives are at most 0.065 and power for this large disruption is at least 0.80. Report the gap and upper-tail fraction with plus-one correction. A gap above 0.5 bits per sign with tail fraction below 0.05 counts as residual under this check. Otherwise inconclusive. No test of equivalence or generalisation to new sites.
