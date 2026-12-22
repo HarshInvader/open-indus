@@ -356,10 +356,8 @@ details[open] > summary::after { transform: rotate(225deg); }
 .starters { list-style: none; margin: 0; padding: 0; }
 .starters + .starters { margin-top: -18px; }
 .starter { border-top: 1px solid var(--line); }
-.starter summary, .starter .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 16px; gap: 4px 12px; align-items: baseline; padding: 12px 0; cursor: pointer; }
-.starter .row { grid-template-columns: 40px minmax(0, 1fr) auto; cursor: default; padding-bottom: 2px; }
+.starter summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 16px; gap: 4px 12px; align-items: baseline; padding: 12px 0; cursor: pointer; }
 .st { font-weight: 600; min-width: 0; }
-.sw { font-size: 13px; color: var(--muted); text-align: right; }
 .sb { padding: 0 0 16px 52px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; font-size: 15.5px; }
 .sb p { color: var(--muted); }
 .sb b { color: var(--ink); font-weight: 600; }
@@ -424,9 +422,7 @@ details[open] > summary::after { transform: rotate(225deg); }
   .ms { grid-template-columns: minmax(0, 1fr) 64px 56px; }
   .fbody, .sb, .starter .sub, .task .more-t { padding-left: 0; }
   .levels > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .sw { display: none; }
   .starter summary { grid-template-columns: 34px minmax(0, 1fr) 16px; }
-  .starter .row { grid-template-columns: 34px minmax(0, 1fr) auto; }
   .finding summary { grid-template-columns: 28px minmax(0, 1fr) 16px; }
   .finding summary .lvl { grid-column: 2; grid-row: 2; justify-self: start; }
   .finding summary::after { grid-column: 3; grid-row: 1; }
@@ -1246,28 +1242,31 @@ html:not(.js) .z-plain { display: block; }
 .routes-list .starters { margin: 20px 0 -14px; }
 .routes-list .starters + .starters { margin-top: 14px; }
 .routes-list .starter:target { background: var(--surface); }
-.routes-list .starter summary, .routes-list .starter .row { padding: 16px 0; align-items: center; }
-.routes-list .starter .row { padding-bottom: 5px; }
+.routes-list .starter summary { padding: 16px 0; align-items: center; }
 .routes-list .st, .routes-list .sb { overflow-wrap: anywhere; }
-.task-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; max-width: 230px; }
-.task-meta .tag { flex: none; }
+.task-status { position: relative; display: grid; place-items: center; width: 26px; height: 26px; color: var(--muted); }
+.task-status.done { color: var(--accent); }
+.task-status.running { color: light-dark(#986400, #f2c14f); }
+.task-status.blocked { color: light-dark(#b83432, #ff8982); }
+.task-status > span {
+  position: absolute; bottom: calc(100% + 4px); right: -6px; z-index: 2;
+  background: var(--ink); color: var(--paper); border-radius: 6px; padding: 5px 9px;
+  font: 500 13px/1.4 var(--body); white-space: nowrap; visibility: hidden; pointer-events: none;
+}
+.task-status:hover > span, summary:focus-visible .task-status > span { visibility: visible; }
+@media (hover: none) {
+  .starter details[open] .task-status > span { visibility: visible; }
+}
 .routes-list .starter summary::after { grid-row: 1; grid-column: -2; }
 .routes-list .sb { padding-bottom: 22px; gap: 12px; }
 #open, .roadmap h2, .routes-list .starter { scroll-margin-top: 100px; }
 @media (max-width: 1000px) {
-  .task-meta .sw { display: none; }
-  .task-meta:has(.tag) { grid-column: 2; grid-row: 2; justify-self: start; }
-  .task-meta:not(:has(.tag)) { display: none; }
-  .routes-list .starter summary { grid-template-columns: 36px minmax(0, 1fr) 18px; gap: 8px 10px; }
-  .routes-list .starter .row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px 10px; }
+  .routes-list .starter summary { grid-template-columns: 36px minmax(0, 1fr) 26px 16px; gap: 8px; }
 }
 @media (max-width: 760px) {
   .road-index { grid-template-columns: 1fr; }
   .routes-list > li { padding-left: 0; }
   .routes-list h3 { padding-left: 38px; font-size: 21px; }
-  .routes-list .starter .row .tag { grid-column: 2; grid-row: 2; justify-self: start; }
-  .routes-list .starter .row { grid-template-columns: 36px minmax(0, 1fr); }
-  .routes-list .starter .sub { padding-left: 46px; }
   .routes-list .sb { padding-left: 0; }
 }
 @media (max-width: 480px) {

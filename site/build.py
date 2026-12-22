@@ -1338,6 +1338,20 @@ def done_note(t):
     return f'<p><b>Done:</b> merged in <a href="{url}">pull request #{t["done"]}</a>. Follow-ups are welcome as new tasks.</p>'
 
 
+def task_status(state):
+    label, mark = {
+        "ready": ("Open", ""),
+        "running": ("In progress", '<path fill="currentColor" d="M10 5a5 5 0 0 1 0 10Z"/>'),
+        "blocked": ("Blocked", '<path stroke="currentColor" stroke-width="2" d="M6 10h8"/>'),
+        "done": ("Done", '<path fill="none" stroke="var(--paper)" stroke-width="2" d="m6 10 3 3 5-6"/>'),
+    }[state]
+    fill = "currentColor" if state == "done" else "none"
+    return (f'<span class="task-status {state}" role="img" aria-label="{label}">'
+            f'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'
+            f'<circle cx="10" cy="10" r="7.5" fill="{fill}" stroke="currentColor" stroke-width="1.8"/>{mark}</svg>'
+            f'<span aria-hidden="true">{label}</span></span>')
+
+
 def starter_list(tasks, group=None, limit=None):
     ts = [t for t in tasks if group is None or group in t["who"]]
     ts = [t for t in ts if not t.get("done")] + [t for t in ts if t.get("done")]   # open tasks first
@@ -1348,9 +1362,9 @@ def starter_list(tasks, group=None, limit=None):
     for t in ts:
         start = " ".join(repo_link(p) for p in t["start"])
         out.append(f'<li class="starter" id="{t["id"]}"><details><summary><span class="sid">{t["id"]}</span><span class="st">{E(t["title"])}</span>'
-                   f'<span class="task-meta"><span class="sw">{" · ".join(who[w] for w in t["who"])}</span>'
-                   + (f'<span class="tag good">Done in #{t["done"]}</span>' if t.get("done") else "") + '</span></summary>'
-                   f'<div class="sb">{done_note(t)}<p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
+                   f'{task_status("done" if t.get("done") else "ready")}</summary>'
+                   f'<div class="sb">{done_note(t)}<p><b>Who can help:</b> {" · ".join(who[w] for w in t["who"])}</p>'
+                   f'<p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
                    f'<p class="where"><b>Start from:</b> {start}</p></div></details></li>')
     out.append("</ul>")
     return "".join(out)
@@ -1389,14 +1403,13 @@ def roadmap(starters, board):
 def board_open(b):
     ms = {"M1": "Names on seals found abroad", "M2": "Test the 2026 published readings", "M3": "South Indian graffiti beside early Tamil",
           "M4": "Sign meaning classes", "M5": "Research sweep", "M6": "Red team"}
-    lab = {"running": "Being worked on", "ready": "Open", "blocked": "Waiting"}
     rows = [t for t in b["tasks"] if t["state"] != "done"]
     out = ['<ul class="starters">']
     for t in sorted(rows, key=lambda t: t["id"], reverse=True):
         waits = f' Waits for task {", ".join("#" + str(w) for w in t["waits"])}.' if t["waits"] else ""
-        out.append(f'<li class="starter"><div class="row"><span class="sid">#{t["id"]}</span><span class="st">{E(t["title"])}</span>'
-                   f'<span class="tag {"run" if t["state"] == "running" else ""}">{lab[t["state"]]}</span></div>'
-                   f'<p class="sub">{E(ms.get(t["ms"], t["ms"]))}.{E(waits)}</p></li>')
+        out.append(f'<li class="starter"><details><summary><span class="sid">#{t["id"]}</span><span class="st">{E(t["title"])}</span>'
+                   f'{task_status(t["state"])}</summary>'
+                   f'<div class="sb"><p>{E(ms.get(t["ms"], t["ms"]))}.{E(waits)}</p></div></details></li>')
     out.append("</ul>")
     return "".join(out)
 
