@@ -131,12 +131,12 @@ main { display: block; outline: none; }
 /* Hero object: a carved steatite seal (build.py seal_object; site.js turns it). Thickness = 15 stacked slices of the
    same rounded square as the face, so the sides meet the front edge exactly and the corners stay closed at any tilt. */
 .stage { position: relative; display: grid; place-items: center; min-height: clamp(400px, 38vw, 520px); min-width: 0; }
-.field { position: absolute; inset: -24px -48px 0 -16px; opacity: var(--field-op); pointer-events: none;
+.field { position: absolute; inset: -24px calc(-1 * var(--gutter)) 0 -16px; opacity: var(--field-op); pointer-events: none;
   -webkit-mask-image: radial-gradient(closest-side at 55% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(closest-side at 55% 50%, #000 35%, transparent 100%); }
 .field svg { width: 100%; height: 100%; display: block; }
 @media (max-width: 760px) { .field { inset: -24px 0 0 -16px; } }  /* no sideways scroll on phones */
-.seal-fig { margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 30px; }
-.scene { position: relative; perspective: 1400px; width: min(340px, 70vw); aspect-ratio: 1; }
+.seal-fig { width: 100%; min-width: 0; margin: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.scene { position: relative; perspective: 1400px; width: min(340px, 88%); aspect-ratio: 1; }
 .seal { --depth: 34px; position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50% calc(var(--depth) / -2);
   transform: rotateX(var(--rx, 12deg)) rotateY(var(--ry, -18deg)); }
 .seal .sl { position: absolute; inset: 0; border-radius: 7%; transform: translateZ(calc(var(--z) * -1));
@@ -237,7 +237,7 @@ figcaption .cat { font-family: var(--body); font-variant-numeric: tabular-nums; 
 .rules li + li { padding-left: 20px; border-left: 1px solid var(--line); }
 .rules li::before { content: counter(r, decimal-leading-zero); font-family: var(--body); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); }
 .rules b { font-family: var(--display); font-stretch: 104%; font-size: 17px; line-height: 1.25; }
-.rules span { color: var(--muted); }
+.rules span { color: var(--muted); overflow-wrap: anywhere; }
 .rules.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rules.compact li:nth-child(3n+1) { padding-left: 0; border-left: 0; }
 .rules.compact li:nth-child(n+4) { border-top: 1px solid var(--line); }
@@ -1221,23 +1221,63 @@ html:not(.js) .z-plain { display: block; }
 .rx figcaption { display: block; margin-top: 14px; font-size: 14px; line-height: 1.5; }
 
 /* Roadmap and contribution briefs */
-.road-index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,44px); padding:0; margin:28px 0 0; list-style:none; }
-.road-index li { padding-top:16px; border-top:1px solid var(--line-strong); }
-.road-index a { font-size:21px; font-weight:600; }
-.road-index p, .routes-list > li > p { color:var(--muted); font-size:17px; line-height:1.5; margin:8px 0 14px; }
-.routes-list { list-style:none; counter-reset:topic; margin:0; padding:0; }
-.routes-list > li { counter-increment:topic; position:relative; border-top:1px solid var(--line-strong); padding:24px 0 20px 52px; }
-.routes-list > li::before { content:counter(topic,decimal-leading-zero); position:absolute; left:0; top:28px; font:15px/1.5 ui-monospace,monospace; color:var(--muted); }
-.routes-list h3 { margin:0; font-size:23px; }
-.routes-list > li > p a { white-space:nowrap; font-size:15px; }
-.routes-list .starters + .starters { margin-top:0; }
-.routes-list .starter:target { background:var(--surface); }
-.routes-list .starter summary .tag { grid-column:2; grid-row:2; justify-self:start; }
-.routes-list .starter summary::after { grid-row:1; grid-column:-2; }
-#open, .roadmap h2, .routes-list .starter { scroll-margin-top:100px; }
-@media(max-width:720px) {
-  .road-index { grid-template-columns:1fr; gap:10px; }
-  .routes-list > li { padding-left:0; }
-  .routes-list h3 { padding-left:38px; font-size:21px; }
-  .routes-list .starter .sw { display:none; }
+.road-index {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px); padding: 0; margin: 0; list-style: none;
+}
+.road-index li { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.road-index a { font-size: 21px; font-weight: 600; }
+.road-index p, .routes-list > li > p {
+  color: var(--muted); font-size: 17px; line-height: 1.55; margin: 8px 0 0;
+}
+.routes-list { list-style: none; counter-reset: topic; margin: 0; padding: 0; }
+.routes-list > li {
+  counter-increment: topic; position: relative; border-top: 1px solid var(--line-strong);
+  padding: clamp(26px, 3vw, 40px) 0 clamp(26px, 3vw, 40px) 52px;
+}
+.routes-list > li:last-child { padding-bottom: 0; }
+.routes-list > li::before {
+  content: counter(topic, decimal-leading-zero); position: absolute; left: 0;
+  color: var(--muted); font: 15px/32px var(--body); font-variant-numeric: tabular-nums;
+}
+.routes-list h3 { margin: 0; font-size: 24px; line-height: 32px; }
+.routes-list > li > p { max-width: 74ch; }
+.routes-list > li > p a { white-space: nowrap; font-size: 15px; }
+.routes-list .starters { margin: 20px 0 -14px; }
+.routes-list .starters + .starters { margin-top: 14px; }
+.routes-list .starter:target { background: var(--surface); }
+.routes-list .starter summary, .routes-list .starter .row { padding: 16px 0; align-items: center; }
+.routes-list .starter .row { padding-bottom: 5px; }
+.routes-list .st, .routes-list .sb { overflow-wrap: anywhere; }
+.task-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; max-width: 230px; }
+.task-meta .tag { flex: none; }
+.routes-list .starter summary::after { grid-row: 1; grid-column: -2; }
+.routes-list .sb { padding-bottom: 22px; gap: 12px; }
+#open, .roadmap h2, .routes-list .starter { scroll-margin-top: 100px; }
+@media (max-width: 1000px) {
+  .task-meta .sw { display: none; }
+  .task-meta:has(.tag) { grid-column: 2; grid-row: 2; justify-self: start; }
+  .task-meta:not(:has(.tag)) { display: none; }
+  .routes-list .starter summary { grid-template-columns: 36px minmax(0, 1fr) 18px; gap: 8px 10px; }
+  .routes-list .starter .row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px 10px; }
+}
+@media (max-width: 760px) {
+  .road-index { grid-template-columns: 1fr; }
+  .routes-list > li { padding-left: 0; }
+  .routes-list h3 { padding-left: 38px; font-size: 21px; }
+  .routes-list .starter .row .tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .routes-list .starter .row { grid-template-columns: 36px minmax(0, 1fr); }
+  .routes-list .starter .sub { padding-left: 46px; }
+  .routes-list .sb { padding-left: 0; }
+}
+@media (max-width: 480px) {
+  .route { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .route .tag { justify-self: start; white-space: normal; }
+  .route, .gt, .task .t, .content dd { overflow-wrap: anywhere; min-width: 0; }
+}
+@media (max-width: 365px) {
+  .brand .wordmark { height: 23px; }
+  .brand { gap: 6px; }
+  .brand .mark { width: 30px; height: 30px; }
+  .head-row .menu-btn { padding-inline: 8px; }
 }

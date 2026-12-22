@@ -30,6 +30,7 @@ import base64
 import csv
 import html
 import html.parser
+import hashlib
 import io
 import json
 import re
@@ -1347,8 +1348,8 @@ def starter_list(tasks, group=None, limit=None):
     for t in ts:
         start = " ".join(repo_link(p) for p in t["start"])
         out.append(f'<li class="starter" id="{t["id"]}"><details><summary><span class="sid">{t["id"]}</span><span class="st">{E(t["title"])}</span>'
-                   f'<span class="sw">{" · ".join(who[w] for w in t["who"])}</span>'
-                   + (f'<span class="tag good">Done in #{t["done"]}</span>' if t.get("done") else "") + '</summary>'
+                   f'<span class="task-meta"><span class="sw">{" · ".join(who[w] for w in t["who"])}</span>'
+                   + (f'<span class="tag good">Done in #{t["done"]}</span>' if t.get("done") else "") + '</span></summary>'
                    f'<div class="sb">{done_note(t)}<p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
                    f'<p class="where"><b>Start from:</b> {start}</p></div></details></li>')
     out.append("</ul>")
@@ -1488,13 +1489,16 @@ def foot_pages(current):
     return "".join(f'<a href="{href}"{cur if href == current else ""}>{lab}</a>' for href, lab in PAGES)
 
 
+CSS_VERSION = hashlib.sha256((SITE / "assets/site.css").read_bytes()).hexdigest()[:12]
+
+
 def render(name, title, desc, current, fills, body_class="", output=None):
     layout = (TPL / "layout.html").read_text()
     body = (TPL / f"{name}.html").read_text()
     for k, v in fills.items():
         body = body.replace("{{" + k + "}}", str(v))
     page = layout
-    for k, v in dict(TITLE=E(title), DESC=E(desc), NAV=nav_items(current), FOOT_PAGES=foot_pages(current), BODY_CLASS=body_class,
+    for k, v in dict(CSS_VERSION=CSS_VERSION, TITLE=E(title), DESC=E(desc), NAV=nav_items(current), FOOT_PAGES=foot_pages(current), BODY_CLASS=body_class,
                      MAIN=body, NAME=E(NAME), ROBOTS='\n<meta name="robots" content="noindex, nofollow">' if PREVIEW else "", REPO=E(REPO_URL), MARK=inline_mark(), WORDMARK=inline_wordmark(),
                      CONTACT=E(CONTACT_NOTE), BUILT=time.strftime("%d %b %Y").lstrip("0").replace(" ", "\u00a0")).items():
         page = page.replace("{{" + k + "}}", v)
