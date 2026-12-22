@@ -10,7 +10,7 @@ We used the fields of Michael Grasa’s [published V6A output sheet](https://doi
 
 - **R1 human review** — pending. No reviewer has signed off.
 - **R2 provisional AI assessment** — supported (green for this narrow documentary claim). On the scan of CISI I p. 368, M-416 is printed beside 1309, HR 4393 and NMI 114. Marshall II p. 404 puts HR 4393 on row 309 with type H. The adjacent rows have different identifiers and type B. Page 371 defines (h) as round with perforated boss. Page 375 names HR 4393 within that section and describes its bevelled edges. The key and description come from the same publication.
-- **Comparison and final colour** — withheld. Preserve R1 before comparing it with this assessment. Repeat the evidence check on the same packet after R1. Record disagreement and any new source separately. A conflicting field number, a different type on the original row or a catalogue correction would reopen the identification.
+- **Comparison and final colour** — withheld. The AI assessment is locked at [dc83a474](https://github.com/HarshInvader/open-indus/blob/dc83a474/experiments/m416_review/README.md) before receipt of human comments. Preserve R1 independently, then compare both assessments on this same packet. Record disagreement and any new source separately. Any new assessment requires its own version. A conflicting field number, a different type on the original row or a catalogue correction would reopen the identification.
 
 ### Correction to the size
 
