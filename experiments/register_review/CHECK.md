@@ -1,0 +1,9 @@
+# Register repair, 22 December 2026
+
+This is an exploratory metadata audit. The existence of hundreds of possible links and the first seven repairs was known before this check. It changes no sealed input. It extends the [Marshall lookup](../fish_marshall/register.py) to Mackay and Vats.
+
+A blank may reflect lost OCR digits or a genuinely absent or ambiguous entry. Join within site on field number followed by raw or three-digit serial, uppercase alphanumerics only. Require a recorded M77 number, no repaired serial, a nonempty field and one unique named CISI candidate across both serial forms. Count distinct text numbers separately from rows. Keep conflicts and already linked records separate. Never inspect signs to choose a match.
+
+Before promoting any blank, check the printed field and serial. Take the first six distinct previously unlinked M77 numbers by SHA-256 of decimal M77 number in each of Mackay and Vats. Keep failures and unreadable entries. Use the printed CISI index without the expected CISI number where feasible. Require both identifiers and the correct site. For Vats the printed 3000 series uses 3000 plus serial, distinct from M77's 4000 series. A wrong digit or unreadable entry stays pending. No automatic promotion of the remaining population.
+
+Controls before sampling: recover field 4765 with Vats serial 595, reject the same field with serial 596, reject wrong site and ambiguous synthetic keys. Compare the signed excavation depths (within 0.5 ft) for the new Mackay and Vats candidates to a cyclic shift of available depths by one within source in M77 order. Use only single numeric depths in feet. Depth describes the same find and is not used in matching, but the catalogues may share sources. This is a consistency diagnostic only. Report missingness. Never infer new inscriptions or face identity from this check.
