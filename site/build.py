@@ -1331,7 +1331,15 @@ def groups_short():
         f'<div><dt><a href="contribute.html#{k}">{E(t)}</a></dt><dd>{E(d)}</dd></div>' for k, t, d in GROUPS) + "</dl>"
 
 
+def task_state(t):
+    return "done" if t.get("done") or t.get("result") else t.get("state", "ready")
+
+
 def done_note(t):
+    if t.get("result"):
+        if not (SITE.parent / t["result"]).is_file():
+            raise ValueError(t["result"])
+        return f'<p><b>Result:</b> {E(t["summary"])} {repo_link(t["result"], "Read the study")}</p>'
     if not t.get("done"):
         return ""
     url = f"https://github.com/HarshInvader/open-indus/pull/{t['done']}"
@@ -1354,7 +1362,7 @@ def task_status(state):
 
 def starter_list(tasks, group=None, limit=None):
     ts = [t for t in tasks if group is None or group in t["who"]]
-    ts = [t for t in ts if not t.get("done")] + [t for t in ts if t.get("done")]   # open tasks first
+    ts.sort(key=lambda t: task_state(t) == "done")   # open tasks first
     if limit:
         ts = ts[:limit]
     who = {"code": "Programmers", "stats": "Statisticians", "specialist": "Specialists", "anyone": "Anyone careful", "collections": "Collections"}
@@ -1362,7 +1370,7 @@ def starter_list(tasks, group=None, limit=None):
     for t in ts:
         start = " ".join(repo_link(p) for p in t["start"])
         out.append(f'<li class="starter" id="{t["id"]}"><details><summary><span class="sid">{t["id"]}</span><span class="st">{E(t["title"])}</span>'
-                   f'{task_status("done" if t.get("done") else "ready")}</summary>'
+                   f'{task_status(task_state(t))}</summary>'
                    f'<div class="sb">{done_note(t)}<p><b>Who can help:</b> {" · ".join(who[w] for w in t["who"])}</p>'
                    f'<p><b>Why:</b> {E(t["why"])}</p><p><b>Done when:</b> {E(t["done_when"])}</p>'
                    f'<p class="where"><b>Start from:</b> {start}</p></div></details></li>')

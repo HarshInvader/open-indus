@@ -11,11 +11,12 @@
     },
     {
       "id": "S2",
+      "state": "running",
       "title": "Build short name lists for Gulf sites",
       "who": ["specialist"],
       "why": "The name-matching method only works with short lists (200 spellings or fewer) of names that people at one place could have had. No list of names from the Gulf exists.",
       "done_when": "One CSV per place (for example Dilmun, Failaka, Magan, Susa): name, syllabic spelling, source text and date. Every name attested in a published text; no reconstructed names.",
-      "start": ["experiments/onomasticon/RESULTS.md", "experiments/elamite_names/short_Elamite_core.csv"]
+      "start": ["experiments/s2_place_names/RESULTS.md", "experiments/onomasticon/RESULTS.md", "experiments/elamite_names/short_Elamite_core.csv"]
     },
     {
       "id": "S3",
@@ -102,9 +103,11 @@
     },
     {
       "id": "S16",
+      "result": "experiments/s16_partial_order/RESULTS.md",
+      "summary": "The test detected 97–99% of trials when half the positions moved, but only 19–21% when a tenth moved.",
       "title": "How small a loss of order can the round-seal test detect?",
       "who": ["stats"],
-      "why": "The round-seal result holds under 12 sign lists, but its planted control removes all sign order. We do not know if the test would notice a partial loss, which is what a real difference would look like.",
+      "why": "Earlier tests shuffled entire inscriptions. A smaller change is harder to detect.",
       "done_when": "Planted controls that shuffle 10%, 25% and 50% of sign order in square-seal texts, with the power of the test at each level, under at least the Wells list and two others.",
       "start": ["experiments/s8_round_signlists/RESULTS.md", "experiments/redteam_round_order/"]
     },
@@ -142,9 +145,11 @@
     },
     {
       "id": "S21",
+      "result": "experiments/s21_name_power/RESULTS.md",
+      "summary": "Plan for at least 54 usable texts. Check their lengths before testing. The shortest names are poorly represented.",
       "title": "How many foreign texts would a name test need?",
       "who": ["stats"],
-      "why": "Elamite names repeat a syllable in about 24% of cases, and Mesopotamian names less often than chance. That contrast needs no dictionary, but our round-seal test of it had only 22% power.",
+      "why": "Names associated with eastern places sometimes repeat written units. We need to know how many verified inscriptions could distinguish that pattern from the comparison list.",
       "done_when": "A sealed power curve showing how many verified round-seal texts give 80% power, and a rule that the real test runs only once S18 reaches that number.",
       "start": ["experiments/round_name_shape/RESULTS.md", "experiments/elamite_names/short_Elamite_core.csv"]
     },
