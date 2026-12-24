@@ -95,6 +95,14 @@ Drawn from `library.json` (2026-11-19). These are ideas, not studies. None has b
 - **Open data:** not enough. It needs measured field widths and confirmed repeats from photographs; the split_witness count gate found 25 eligible units against 200 needed.
 - **Bears on:** the language-or-not question; no current study. Reopen with the same material that would reopen 10b.27.
 
+## 12. Calibrate "readable output" with a language-relatedness ladder (added 2026-12-24)
+
+- **Source:** Gupta 2026, arXiv 2612.38874 (`gupta-2026-joint-segmentation-decipherment`, full text; preprint). On known historical ciphers, an Italian cipher solved against a Venetian reference kept its accuracy, but against French it nearly collapsed.
+- **The variation:** before any language-fit claim, run the same solver on a known-language control text against a ladder of references: the right language, a related one, an unrelated one and a shuffled corpus. A claim about the Indus texts counts only if its score clears the related-language rung, not just the shuffled one.
+- **What is untested:** how far a related-but-wrong language carries our own mismatch-study scores. Without this ladder, a moderate fit to Dravidian or Indo-Aryan cannot be told from a fit to any related family.
+- **Open data:** public historical cipher benchmarks with known plaintext (e.g. the DECODE records Gupta used) and public corpora for the reference languages.
+- **Bears on:** the mismatch study, as a calibration rung; no study is started.
+
 ## Papers that should change a current plan (for the mismatch thread)
 
 1. **Korovina 2026.** Genre mismatch is large. PC1 should use the cipher's own genre, and genre pairs need a measured ΔH (idea 1).

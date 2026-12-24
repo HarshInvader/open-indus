@@ -1,6 +1,6 @@
 {
  "_about": "Open Indus paper library. Every number is from the paper as opened (read_depth says how far). verified = the DOI or landing page was opened. Built by the paperwatch library run; regenerate LIBRARY.md with docs/library/make_index.py.",
- "updated": "2026-12-16",
+ "updated": "2026-12-24",
  "entries": [
   {
    "id": "kesarwani-2026-dholavira-isotopes",
@@ -3520,6 +3520,35 @@
    "verified": true,
    "date": "2026",
    "source": "paperwatch 2026-12-16 (Crossref; abstract on link.springer.com chapter page)"
+  },
+  {
+   "id": "gupta-2026-joint-segmentation-decipherment",
+   "title": "Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers",
+   "authors": "Gupta P",
+   "year": 2026,
+   "venue": "arXiv 2612.38874 (cs.CL)",
+   "doi": "10.48550/arXiv.2612.38874",
+   "url": "https://doi.org/10.48550/arXiv.2612.38874",
+   "kind": "Preprint",
+   "topic": "decipherment-methods",
+   "read_depth": "full",
+   "question": "Can an unsupervised method find where cipher elements begin and end and what they stand for at the same time, when the text has no boundaries, homophones, multi-letter readings, nulls and word breaks?",
+   "tried": "Infer segmentation and key jointly with a regularised expectation-maximisation over a noisy-channel model, using only the ciphertext and a general reference corpus in the candidate language.",
+   "method_data": "Noisy-channel model with consistency and length penalties, forward recursion over segmentations, EM with penalised inference. Benchmarks: seven unsegmented historical ciphers with known plaintext (Italian, French and others) and the segmented Zodiac-408, Borg and Copiale ciphers, against existing tools. Ablations, error injection and a reference-language swap. Case study: an undeciphered letter of Cosimo I de' Medici with no surviving key.",
+   "key_results": "On the seven unsegmented ciphers, joint EM averaged 68.9% against 57.1%, 36.5% and 34.0% for the compared methods (paired p 0.016-0.031). On segmented single-letter ciphers existing tools still led (e.g. Zodiac-408 90.9% vs 34.3%; Borg 97.0% vs 95.8%); joint EM led on Copiale (92.6% vs 70.9%), the benchmark with word breaks and multi-letter readings. A related dialect (Venetian) as reference kept accuracy, but a different language (French for an Italian cipher) caused a near collapse. On the Medici letter it recovered readable Italian passages that match historical accounts.",
+   "limits": "Single-author preprint; code not yet released (a web interface is). It needs the right plaintext language and a reference corpus; it outputs unspaced text, and distinct segmentations can give the same plaintext. These are ciphers of known languages, not an undeciphered script.",
+   "ideas_for_us": "Two points for the mismatch study. First, the reference-language swap is a direct measurement of what our mismatch tests assume: a wrong but related language keeps most of the score, an unrelated one collapses it, so 'some readable output under language X' is weak evidence unless unrelated controls collapse. Second, joint segmentation is the cipher-side analogue of our sign-list question: if sign boundaries (ligatures, compound signs) are uncertain, a fixed segmentation could bias any language fit. No study to start; a candidate control for any future language-fit run.",
+   "touches": [
+    "mismatch_study",
+    "signlist_robustness",
+    "language_vs_code"
+   ],
+   "relevance": "useful",
+   "in_news": false,
+   "added": "2026-12-24",
+   "verified": true,
+   "date": "2026-12-23",
+   "source": "full text (arXiv HTML)"
   }
  ]
 }

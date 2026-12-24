@@ -1,15 +1,15 @@
 # Open Indus paper library
 
-Generated from `library.json` (updated 2026-12-16) by `make_index.py`. Do not edit by hand.
+Generated from `library.json` (updated 2026-12-24) by `make_index.py`. Do not edit by hand.
 
-- **128 papers**: 30 core, 44 useful, 52 context.
-- Read in full: 66. Abstract only: 55.
+- **129 papers**: 30 core, 45 useful, 52 context.
+- Read in full: 67. Abstract only: 55.
 - Not verified (DOI or page not opened, or content from a search summary): 9.
-- Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`, `rahman-2026-ivc-matrilineal-mtdna`.
+- Bears on the mismatch study: `korovina-2026-rongorongo-syllabic`, `raghavendra-2026-sigil`, `rozanova-2026-voynich-units`, `zhang-sheng-2026-voynich`, `tamburini-2025-csa-optmatcher`, `kambhatla-2023-regression`, `desset-2022-linear-elamite`, `luo-2021-undersegmented`, `luo-2019-neurocipher`, `shinde-2019-rakhigarhi`, `kolipakam-2018-dravidian-phylogeny`, `bk-2013-million-restarts`, `dou-knight-2013-dependency`, `snyder-2010-ugaritic`, `snyder-thesis-decipherment`, `ravi-knight-2008-optimal`, `knight-2006-unsupervised`, `knight-yamada-1999-unknown`, `parpola-1994-deciphering`, `shannon-1949-secrecy`, `davis-2026-undeciphered-aegean-scripts`, `zhou-anderson-2026-cuneiform-transfer`, `otten-2025-meroitic`, `sequeira-2025-koraga-proto-dravidian`, `braovic-2024-aegean-review`, `lee-2024-decipherment-aware-multilingual`, `megyesi-2023-historical-lms`, `aldarrab-may-2021-seq2seq`, `pourdamghani-knight-2017-related`, `hauer-kondrak-2016-anagrams`, `valentine-2015-harappa-farmana-isotopes`, `nuhn-ney-2013-complexity`, `dou-knight-2012-large-scale`, `bk-2011-combinatorial`, `ravi-knight-2011-foreign`, `desai-2026-nilgiri-genomes`, `disanto-2025-predictability-search`, `manoj-2025-minoan-machines`, `narayan-2025-genetics-dravidian`, `shen-2025-alice`, `lin-2024-unicity`, `nepal-2024-minoan-cryptanalysis`, `tamburini-2023-csa`, `kambhatla-2018-neural-lm`, `rahman-2026-ivc-matrilineal-mtdna`, `gupta-2026-joint-segmentation-decipherment`.
 
 Each entry in `library.json` has the full analysis: question, what they tried, method and data, key results, limits, ideas for us, and which of our studies it touches. The site renders it at `library.html`.
 
-## Computational decipherment (32)
+## Computational decipherment (33)
 
 | Paper | Year | Read | Relevance | Touches | Idea for us |
 |---|---|---|---|---|---|
@@ -45,6 +45,7 @@ Each entry in `library.json` has the full analysis: question, what they tried, m
 | [Decipherment of Lost Ancient Scripts as Combinatorial Optimisation using Coupled Simulated Annealing](https://aclanthology.org/2023.cawl-1.10/), Tamburini | 2023 | full | context | mismatch_study | See the 2025 version for reusable benchmarks. |
 | [Decipherment of Substitution Ciphers with Neural Language Models](https://aclanthology.org/D18-1102/), Kambhatla, Mansouri Bigvand and Sarkar | 2018 | full | context | mismatch_study | A candidate for a stronger attack in the attacker-invariance test if the n-gram attacks disagree. |
 | [paragorth/Indus- strategy log (variant choice by site and by neighbour)](https://github.com/paragorth/Indus-), paragorth (GitHub) | 2025 | section | core | local_hands, carver_hands | The claim behind our local_hands audit. Our gate showed that open data has about 550 usable tokens, too few to test either direction at stated power. |
+| [Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers](https://doi.org/10.48550/arXiv.2612.38874), Gupta P | 2026 | full | useful | mismatch_study, signlist_robustness, language_vs_code | Two points for the mismatch study. First, the reference-language swap is a direct measurement of what our mismatch tests assume: a wrong but related language keeps most of the score, an unrelated one collapses it, so 'so |
 
 ## Language or not (10)
 
